@@ -1474,5 +1474,7 @@ $('tn').onclick=()=>ti===T.length-1?endTour(true):tour(ti+1);
 addEventListener('keydown',e=>{if(ti<0)return;if(e.key==='Escape')endTour(false);else if(e.key==='ArrowRight'&&ti<T.length-1)tour(ti+1);else if(e.key==='ArrowLeft'&&ti>0)tour(ti-1)});
 flow();choose();sync();where();
 if(location.hash){const t=$(location.hash.slice(1));if(t)t.scrollIntoView()}
+/* first visit: open the tour once, then remember it was shown. Skipped for links to a section, and where storage is blocked */
+else try{const key='rfg-tour-shown';if(!localStorage.getItem(key)){localStorage.setItem(key,'1');if(localStorage.getItem(key))tour(0)}}catch(e){}
 }
 </script></body></html>
