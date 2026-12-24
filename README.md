@@ -1,6 +1,6 @@
 # React framework field guide
 
-An interactive comparison of Next.js, TanStack Start and Redux Waypoint: request flows, a framework chooser, and code samples for thirteen topics.
+An interactive comparison of Next.js, TanStack Start and Redux Waypoint: request flows, a framework chooser, and code samples for thirteen topics, with links to the official docs and example projects.
 
 **Live page:** https://akhilshastri.github.io/react-framework-field-guide/
 

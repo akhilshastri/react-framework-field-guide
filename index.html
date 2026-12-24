@@ -1,137 +1,148 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>React framework field guide</title>
-<meta name="description" content="Interactive comparison guide to three full-stack React frameworks: Next.js, TanStack Start and Redux Waypoint. Readers step through request flows, switch code samples between frameworks for thirteen topics such as data loading, caching, streaming and live feeds, and use a weighted chooser. A six-step guided tour explains the controls. Navy page with yellow, teal and coral framework colours. Also known as a framework comparison or decision guide.">
+<meta name="description" content="Interactive comparison guide to three full-stack React frameworks: Next.js, TanStack Start and Redux Waypoint. Readers step through request flows, switch code samples between frameworks for thirteen topics such as data loading, caching, streaming and live feeds, and use a weighted chooser. A guided tour explains the controls. White, blue and navy surfaces show whether code runs in the browser or on the server.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b1433;--deep:#070d24;--lift:#16224d;--line:#33427a;--ink:#f3f5ff;--soft:#bcc6ea;--n:#f7e463;--s:#4fc1c6;--w:#ff8568}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1433);--ink:light-dark(#0b1433,#f0f3ff);--soft:light-dark(#46527f,#b7c2ea);--line:light-dark(#cbd3ee,#34427c);--tint:light-dark(#eef2ff,#141f49);
+--browser:light-dark(#fff,#e6ebff);--server:#2740b8;--db:light-dark(#0b1433,#040819);--both:light-dark(#dbe4ff,#2a386f);--conf:light-dark(#eceef2,#1b2440);--n:#f7e463;--s:#4fc1c6;--w:#ff8568;--navy:#0b1433;--g:max(16px,calc((100vw - 1320px)/2),3vw);--focus:light-dark(#2740b8,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:28px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(27px,3.6vw,40px)}h3{font-size:19px;line-height:1.25}
-p{margin:0;max-width:68ch}a{color:var(--s)}
-.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
-button{font:500 15px/1.2 "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
-button:hover{background:var(--lift)}button:focus-visible,a:focus-visible,pre:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,3.7vw,46px);letter-spacing:-.015em;max-width:34ch}h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.01em}h3{font-size:19px}
+p{margin:0;max-width:68ch}a{color:light-dark(#2740b8,#a9c1ff)}.gut{padding-inline:var(--g)}
+button,select{font:500 15px/1.25 "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:8px 15px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:currentColor}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible,pre:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.n{--c:var(--n)}.s{--c:var(--s)}.w{--c:var(--w)}
-button.fw[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#0b1433;font-weight:700}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.n{--c:var(--n)}.s{--c:var(--s)}.w{--c:var(--w)}button.fw[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--navy);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lab{font-weight:700;font-size:15px;margin-bottom:7px}
 code,pre{font-family:"Red Hat Mono",ui-monospace,monospace}code{font-size:.92em;overflow-wrap:anywhere}
-pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-.hero{padding-top:clamp(24px,4vw,48px)}.hero p{margin-top:14px;color:var(--soft);font-size:17px}
-.ctl{display:grid;gap:10px;margin:24px 0 0}
-.sim{margin-top:16px;background:var(--deep);border-radius:10px;padding:16px clamp(10px,2vw,26px) 20px}
-.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font:700 15px/1.3 "Red Hat Display",sans-serif;padding-bottom:10px}
-#flow{position:relative;display:grid;gap:7px;background:linear-gradient(var(--line),var(--line)) 16.66% 0/2px 100% no-repeat,linear-gradient(var(--line),var(--line)) 50% 0/2px 100% no-repeat,linear-gradient(var(--line),var(--line)) 83.33% 0/2px 100% no-repeat}
-.st{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));opacity:.62;transition:opacity .25s}.st.on{opacity:1}
-.st div{padding:7px 10px;font-size:14px;line-height:1.35;text-align:center;border-radius:5px;background:var(--lift)}
-.st.at div{background:var(--c);color:#0b1433;font-weight:500}
-.st .ar{position:relative;background:var(--deep);border:1px solid var(--line);margin-inline:0;border-radius:0}
-.st.at .ar{background:var(--c)}
-.ar.r{clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%);padding-right:20px;background:#26356e!important}
-.ar.l{clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding-left:20px;background:#26356e!important}
-.st.at .ar{background:var(--c)!important}
-.say{margin-top:14px;min-height:3.2em}.say b{color:var(--c)}
+.hero{padding-top:clamp(22px,3.4vw,44px);padding-bottom:22px}.hero>p{margin-top:12px;font-size:17px;color:var(--soft)}
+.top{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:end;justify-content:space-between}
+#tour{border-color:var(--ink);font-weight:700}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:22px}
+.stage{background:linear-gradient(90deg,var(--browser) 33.333%,var(--server) 33.333% 66.666%,var(--db) 66.666%);padding-bottom:18px;border-block:1.5px solid var(--line)}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font:800 clamp(17px,2vw,24px)/1.15 "Red Hat Display",sans-serif;color:#fff}.lanes span{padding:14px max(10px,1.6vw)}.lanes span:first-child{color:var(--navy);padding-left:var(--g)}
+#flow{display:grid;gap:7px}.st{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.st div{padding:8px 12px;font-size:14.5px;line-height:1.3;text-align:center;background:#8fa1e3;color:var(--navy);border-radius:5px;margin-inline:max(10px,1.6vw);transition:background .2s}.st .l0{margin-left:var(--g)}
+.st.on div{background:#d3ddff}.st.at div{background:var(--c);font-weight:700;box-shadow:0 0 0 2px var(--navy)}
+.st .ar{margin-inline:0;border-radius:0;box-shadow:none!important}
+.ar.r{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-right:22px}.ar.l{clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);padding-left:22px}
+.under{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px;align-items:center;padding-block:16px 34px}.say{min-height:3.2em;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:760px){.under{grid-template-columns:minmax(0,1fr)}.st div{font-size:13px;padding:7px 6px}.st .ar.r{padding-right:16px}.st .ar.l{padding-left:16px}}
 </style>
-<header class="band hero"><div class="in">
-<h1>Next.js, TanStack Start and Redux Waypoint, compared where the code runs</h1>
-<p>Most differences between these frameworks come from one choice: what happens in the browser and what happens on the server. Pick a moment and a framework, then step through it.</p>
-<div class="row" style="margin-top:16px"><button id="tour">Show me how to use this page</button></div>
-<div class="ctl"><div class="row" id="mo" role="group" aria-label="Moment"></div><div class="row" id="ff" role="group" aria-label="Framework"></div></div>
-<div class="sim"><div class="lanes"><span>Browser</span><span>App server</span><span>Database or feed</span></div><div id="flow"></div></div>
-<div class="row" id="stp" style="margin-top:14px"><button id="prev">Previous step</button><button id="next">Next step</button><button id="play">Play</button></div>
-<p class="say" id="say" aria-live="polite"></p>
-</div></header>
+<header><div class="hero gut">
+<div class="top"><h1>Next.js, TanStack Start and Redux Waypoint, compared by where the code runs</h1></div>
+<p>Most differences come from one choice: what happens in the browser and what happens on the server. Pick a moment and a framework, then step through it.</p>
+<div class="row" style="margin-top:14px"><button id="tour">Show me how to use this page</button></div>
+<div class="ctl"><div><p class="lab" id="l1">What the user does</p><div class="row" id="mo" role="group" aria-labelledby="l1"></div></div><div><p class="lab" id="l2">Framework</p><div class="row" id="ff" role="group" aria-labelledby="l2"></div></div></div>
+</div>
+<div class="stage"><div class="lanes"><span>Browser</span><span>App server</span><span>Database or feed</span></div><div id="flow"></div></div>
+<div class="under gut"><div class="row" id="stp"><button id="prev">Previous step</button><button id="next">Next step</button><button id="play">Play</button></div><p class="say" id="say" aria-live="polite"></p></div></header>
 
 <style>
-nav{background:var(--deep);z-index:5}nav .in{display:flex;gap:4px;padding:4px max(5vw,16px);max-width:none}
-nav a{color:var(--ink);text-decoration:none;padding:11px 11px;font-size:15px;border-radius:5px;white-space:nowrap}nav a:hover{background:var(--lift)}
-@media(min-width:900px){nav{position:sticky;top:0}}
-.pick{background:var(--n);color:#0b1433}.pick h2{max-width:22ch}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:26px}
-.pick .three>div{border-top:3px solid #0b1433;padding-top:12px}.pick h3{font-size:24px;margin-bottom:8px}
-@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));color:var(--navy)}.trio>div{background:var(--c);padding:clamp(24px,3vw,44px) max(18px,3vw)}
+.trio h2{font-size:clamp(23px,2.5vw,32px);margin-bottom:10px}.trio p{max-width:46ch}.trio p+p{margin-top:10px;font-weight:700}
+@media(max-width:760px){.trio{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav aria-label="Sections"><div class="in scroll" id="nav"></div></nav>
-<section class="band pick" id="verdict"><div class="in">
-<h2>Three frameworks, three defaults</h2>
-<div class="three">
-<div><h3>Next.js 16.5</h3><p>Components run on the server unless you opt out. Best for public, search-driven or content-heavy sites, and for teams that want the largest ecosystem and a formal support window.</p></div>
-<div><h3>TanStack Start 1.x</h3><p>A client-style router app that calls the server when you say so. Best for dashboards, trading screens and other apps where people stay on one page and change its state all day.</p></div>
-<div><h3>Redux Waypoint 0.x</h3><p>Server loaders feeding one Redux store. Best as a prototype for teams already on Redux Toolkit. Announced on 21 December 2026 and not yet at 1.0, so hold it back from production.</p></div>
-</div></div></section>
+<section class="trio" id="verdict" aria-label="Summary">
+<div class="n"><h2>Next.js 16.5</h2><p>Components run on the server unless you opt out. It has the largest ecosystem of the three and a formal support window.</p><p>Best for public, search-driven or content-heavy sites.</p></div>
+<div class="s"><h2>TanStack Start 1.x</h2><p>A client-style router app that calls the server when you say so, with typed routes and URL state throughout.</p><p>Best for dashboards, trading screens and other apps people keep open all day.</p></div>
+<div class="w"><h2>Redux Waypoint 0.x</h2><p>Server loaders feeding one Redux store. Announced on 21 December 2026 and not yet at 1.0, so hold it back from production.</p><p>Best as a prototype for teams already on Redux Toolkit.</p></div>
+</section>
 
 <style>
-.cho{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:22px}
-@media(max-width:860px){.cho{grid-template-columns:minmax(0,1fr)}}
-.lab{font-weight:700;margin:0 0 8px}.lab+.row{margin-bottom:20px}
-.bar{margin-bottom:18px}.bar b{display:flex;justify-content:space-between;font:800 20px/1.3 "Red Hat Display",sans-serif}
-.bar i{display:block;height:20px;background:var(--lift);margin:5px 0;border-radius:3px;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--p);background:var(--c);transition:width .3s}
-.bar span{font-size:14.5px;color:var(--soft);display:block}
+.shell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,3.4vw,56px);padding-top:clamp(30px,4vw,56px)}
+#rail{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;padding:4px}
+#rail a{display:block;padding:6px 12px;font-size:15px;line-height:1.35;color:var(--soft);text-decoration:none;border-radius:5px}#rail a:hover{color:var(--ink);background:var(--tint)}#rail a[aria-current]{background:var(--ink);color:var(--bg);font-weight:700}
+#jump{display:none}
+@media(max-width:1020px){html{scroll-padding-top:84px}.shell{display:block;padding-top:0}#rail{display:none}#jump{display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line);margin-inline:calc(-1*max(16px,3vw));padding:9px max(16px,3vw)}#jump label{font-weight:700;flex:none}#jump select{flex:1;font-size:16px}}
+.sec{padding-bottom:clamp(44px,5vw,76px)}@media(max-width:1020px){.sec{padding-top:26px}}
+.lead{margin-top:10px;color:var(--soft)}
+.cho{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:22px}@media(max-width:800px){.cho{grid-template-columns:minmax(0,1fr)}}
+.cho .row+.lab{margin-top:20px}.cho .row{gap:7px}
+#score{background:var(--tint);padding:20px 22px 6px;border-radius:8px;align-self:start}
+.bar{margin-bottom:18px}.bar b{display:flex;justify-content:space-between;gap:10px;font:800 19px/1.3 "Red Hat Display",sans-serif}
+.bar i{display:block;height:18px;background:var(--bg);margin:5px 0;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}.bar i::before{content:"";display:block;height:100%;width:var(--p);background:var(--c);transition:width .3s}
+.bar>span{font-size:14.5px;line-height:1.45;color:var(--soft);display:block}
+#key{margin:0 0 clamp(36px,4vw,56px)}#key p{font-weight:700;margin-bottom:10px}#key div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#key span{padding:12px 16px;font-size:14.5px;line-height:1.4;border:1.5px solid var(--line)}#key span+span{border-left:0}#key b{display:block;font-size:16px}
+@media(max-width:600px){#key div{grid-template-columns:minmax(0,1fr)}#key span+span{border-left:1.5px solid var(--line);border-top:0}}
+.zs{background:var(--server);color:#fff;--k:#b4c8ff;--q:#f7e463;--m:#c3cff8}.zx{background:var(--both);color:var(--ink);--k:light-dark(#2038a8,#a9c1ff);--q:light-dark(#8a2f12,#f7e463);--m:light-dark(#4a5788,#b7c2ea)}
+.zb{background:var(--browser);color:var(--navy);--k:#2038a8;--q:#8a2f12;--m:#4a5788}.zc{background:var(--conf);color:var(--ink);--k:light-dark(#2038a8,#a9c1ff);--q:light-dark(#8a2f12,#f7e463);--m:light-dark(#50597a,#b7c2ea)}
 </style>
-<section class="band" id="choose"><div class="in">
-<h2>Which one fits your app?</h2>
-<p style="margin-top:12px;color:var(--soft)">Start from a preset, then switch needs on or off. The weights are my judgement from the documented features, not a benchmark, so read the reasons rather than the score.</p>
-<div class="cho"><div><p class="lab">Presets</p><div class="row" id="pre"></div><p class="lab">What the app needs</p><div class="row" id="needs"></div></div><div id="score" aria-live="polite"></div></div>
-</div></section>
+<div class="shell gut"><nav id="rail" aria-label="Sections"></nav><main>
+<div id="jump"><label for="jsel">Go to</label><select id="jsel"></select></div>
+<section class="sec" id="choose"><h2>Which one fits your app?</h2><p class="lead">Start from a preset, then switch needs on or off. The weights are my judgement from the documented features, not a benchmark, so read the reasons rather than the score.</p>
+<div class="cho"><div><p class="lab">Presets</p><div class="row" id="pre"></div><p class="lab">What the app needs</p><div class="row" id="needs"></div></div><div id="score" aria-live="polite"></div></div></section>
+<div id="key"><p>In every code sample below, the background shows where that part runs.</p><div><span class="zs"><b>Server</b>Never reaches the browser.</span><span class="zx"><b>Both</b>Server for the first page, then the browser.</span><span class="zb"><b>Browser</b>Only on the user’s device.</span></div></div>
 
 <style>
-.asp{border-top:1px solid var(--line)}.asp:nth-of-type(even){background:#0e1940}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px clamp(24px,4vw,60px)}
-.top h2{grid-column:1/-1}.sc{background:var(--lift);padding:14px 18px;border-radius:8px}.sc b{display:block;font-family:"Red Hat Display",sans-serif}
-@media(max-width:800px){.top{grid-template-columns:minmax(0,1fr)}}
-.tools{margin:22px 0 12px;justify-content:space-between}
-.panes{display:grid;gap:18px}.pane{display:none}.pane.on,.all .pane{display:block}
-@media(min-width:1080px){.all .panes{grid-template-columns:repeat(3,minmax(0,1fr))}.all pre{font-size:13px}}
-.pane h3{color:var(--c);margin-bottom:6px}.pane>p{margin-bottom:12px}
-.cw{position:relative}.cw button{position:absolute;right:8px;top:8px;background:var(--lift);font-size:13px;padding:6px 12px}
-pre{margin:0;background:var(--deep);border-radius:8px;border-top:4px solid var(--c);padding:60px 18px 18px;font-size:14px;line-height:1.6;tab-size:2}
-.k{color:#9db1ff}.q{color:#a6e3b8}.m{color:#93a0cf}
-.dif{margin-top:20px;font-size:17px;max-width:80ch}.dif b{color:var(--n)}
+.sc{margin-top:16px;padding:14px 18px;background:var(--tint);border-radius:8px;max-width:none}.sc b{display:block}
+.cmp{display:grid;grid-template-columns:minmax(210px,3fr) minmax(0,7fr);gap:18px;margin-top:20px;align-items:start}
+.tabs{display:grid;gap:8px}.opt{text-align:left;padding:12px 14px;font-weight:400;font-size:14.5px;line-height:1.45;display:block}.opt b{display:block;font:800 17px/1.3 "Red Hat Display",sans-serif;margin-bottom:3px}
+.opt.fw[aria-pressed=true]{font-weight:400}.opt::before{content:"";display:block;width:34px;height:6px;background:var(--c);border-radius:2px;margin-bottom:8px}.opt[aria-pressed=true]::before{background:var(--navy)}
+.pane{display:none;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}.pane.on{display:block}
+.pb{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 6px 5px 16px;font-weight:700;border-bottom:1.5px solid var(--line)}.pb button{font-size:14px;border-color:transparent;padding:6px 12px}
+.z{position:relative;padding:34px 0 16px}.z+.z{border-top:1.5px solid var(--line)}.z small{position:absolute;left:18px;top:10px;font-size:13px;line-height:1.3;font-weight:700}
+pre{margin:0;padding:0 18px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:2}.k{color:var(--k)}.q{color:var(--q)}.m{color:var(--m)}
+.lk{border-top:1.5px solid var(--line);padding:10px 16px 12px;font-size:15px}.lk p{display:flex;flex-wrap:wrap;gap:0 18px;max-width:none}.lk b{flex:0 0 128px}.lk a{padding:5px 0;line-height:1.4;overflow-wrap:anywhere}.lk b{padding:5px 0;line-height:1.4}.all .lk b{flex-basis:100%;padding-bottom:0}
+dl{margin:0;padding:6px 18px 14px}dt{font-weight:700;margin-top:10px}dd{margin:0}
+.dif{margin-top:16px;font-size:17px;max-width:76ch}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}.opt{padding:10px 14px}pre{font-size:13px}}
+.all .cmp{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.all .tabs,.all .cods{display:contents}.all .pane{display:block;order:2;align-self:stretch}.all .opt{order:1;height:100%}.all .allb{order:0;grid-column:1/-1;justify-self:start}.all .pane pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+@media(max-width:900px){.all .cmp{grid-template-columns:minmax(0,1fr)}.all .opt{height:auto}.all .n{order:1}.all .s{order:2}.all .w{order:3}}
 </style>
-<main id="aspects"></main>
+<div id="aspects"></div>
 
 <style>
-table{border-collapse:collapse;width:100%;margin-top:22px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);line-height:1.45}
-thead th{font:800 18px "Red Hat Display",sans-serif;color:var(--c,var(--ink));border-bottom:3px solid var(--c,var(--line))}
-td:first-child{font-weight:700;width:17%}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);border:0;padding:3px 0;width:auto}.stack td:first-child{display:block;width:auto;font-size:17px}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--soft)}}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px);margin-top:20px}@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1.5px solid var(--line);line-height:1.45}
+thead th{font:800 17px "Red Hat Display",sans-serif;background:var(--c,transparent);border:0}thead th[class]{color:var(--navy)}td:first-child{font-weight:700;width:18%;padding-left:0}tbody tr:hover{background:var(--tint)}
+@media(max-width:700px){thead{display:none}tr{display:block;padding-block:12px;border-bottom:1.5px solid var(--line)}td{display:grid;grid-template-columns:8.5em minmax(0,1fr);border:0;padding:4px 0;width:auto}td:first-child{display:block;width:auto;font-size:17px}td:not(:first-child)::before{content:attr(data-l);font-weight:700;font-size:14px;color:var(--soft)}}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,48px);margin-top:18px}@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 ul{margin:10px 0 0;padding-left:20px}li{margin-bottom:8px;max-width:66ch}
-.red{background:var(--w);color:#0b1433}.red code{font-weight:500}
+.warn{background:var(--navy);color:#fff;padding:clamp(22px,3vw,40px);border-radius:8px;margin-bottom:clamp(44px,5vw,76px)}
 </style>
-<section class="band" id="matrix" style="background:var(--deep)"><div class="in"><h2>Everything on one page</h2><table class="stack"><thead><tr><th>Aspect</th><th class="n">Next.js</th><th class="s">TanStack Start</th><th class="w">Redux Waypoint</th></tr></thead><tbody id="mx"></tbody></table></div></section>
-
-<section class="band red" id="before"><div class="in"><h2>Before you commit</h2><div class="cols">
+<section class="sec" id="matrix"><h2>Everything on one page</h2><table><thead><tr><th>Aspect</th><th class="n">Next.js</th><th class="s">TanStack Start</th><th class="w">Redux Waypoint</th></tr></thead><tbody id="mx"></tbody></table></section>
+<section class="warn" id="before"><h2>Before you commit</h2><div class="cols">
 <div><h3>Spike these first</h3><ul>
 <li><strong>Micro frontends.</strong> Module Federation is the biggest open question for all three. Load one real remote, with SSR on and off, before choosing.</li>
 <li><strong>Live grid under load.</strong> Replay a recorded feed at peak rate and measure dropped frames. The framework is not in that path, but its re-renders can be.</li>
 <li><strong>Your runtime.</strong> Waypoint asks for Node 24.20+ or 26+, React 19, Vite 8 and TypeScript 7. Start 1.x needs Vite 8.</li>
 <li><strong>Upgrade cadence.</strong> Next.js now runs scheduled security releases. Budget for them.</li></ul></div>
 <div><h3>Consider skipping SSR</h3><p style="margin-top:10px">For an internal app behind a login, a Vite SPA with TanStack Router gives you typed routes and URL state without running a render server. Start uses the same router, so you can add server features later.</p></div>
-</div></div></section>
+</div></section>
 
-<footer class="band"><div class="in"><h2>Sources and limits</h2><div class="cols"><div><ul>
+<style>
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}.hub>div{border:1.5px solid var(--line);border-top:8px solid var(--c);border-radius:8px;padding:16px 18px}
+.hub a{display:block;padding:9px 0;font-weight:500}.hub code{display:block;background:var(--tint);padding:10px 12px;border-radius:5px;margin-top:8px;font-size:13.5px}@media(max-width:760px){.hub{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="docs"><h2>Official docs and example projects</h2><p class="lead">Each topic above links to its own pages. These are the starting points.</p><div class="hub">
+<div class="n"><h3>Next.js</h3><a href="https://nextjs.org/docs/app/getting-started/installation" target="_blank" rel="noopener">Installation</a><a href="https://nextjs.org/docs/app/getting-started" target="_blank" rel="noopener">Getting started</a><a href="https://nextjs.org/docs/app/guides" target="_blank" rel="noopener">Guides</a><a href="https://github.com/vercel/next.js/tree/canary/examples" target="_blank" rel="noopener">All example projects</a><a href="https://github.com/vercel/next.js" target="_blank" rel="noopener">Source on GitHub</a></div>
+<div class="s"><h3>TanStack Start</h3><a href="https://tanstack.com/start/latest/docs/framework/react/getting-started" target="_blank" rel="noopener">Getting started</a><a href="https://tanstack.com/start/latest/docs/framework/react/build-from-scratch" target="_blank" rel="noopener">Build from scratch</a><a href="https://tanstack.com/start/latest/docs/framework/react/migrate-from-next-js" target="_blank" rel="noopener">Migrate from Next.js</a><a href="https://github.com/TanStack/router/tree/main/examples/react" target="_blank" rel="noopener">All example projects</a><a href="https://github.com/TanStack/router" target="_blank" rel="noopener">Source on GitHub</a></div>
+<div class="w"><h3>Redux Waypoint</h3><a href="https://waypoint.reduxjs.org/docs/getting-started/quick-start/" target="_blank" rel="noopener">Quick start</a><a href="https://waypoint.reduxjs.org/docs/tutorial/" target="_blank" rel="noopener">Storefront tutorial</a><a href="https://waypoint.reduxjs.org/docs/guides/" target="_blank" rel="noopener">Guides</a><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples" target="_blank" rel="noopener">All example projects</a><a href="https://github.com/reduxjs/redux-waypoint" target="_blank" rel="noopener">Source on GitHub</a></div>
+</div></section>
+<section class="sec" id="sources"><h2>Sources and limits</h2><div class="cols"><div><ul>
 <li>Checked on 24 December 2026. I read the documentation and announcements; I did not run or benchmark the frameworks.</li>
 <li>Code is condensed from documented APIs, with some imports and app helpers such as <code>db</code> left out. The order desk is an invented example.</li>
 <li>Waypoint's API reference says it is incomplete, and its docs already show 0.10.0. Expect names to move.</li>
-<li>Module Federation notes, ag-Grid calls and Zustand usage come from general knowledge and were not checked for this guide.</li></ul></div><div><ul id="src"></ul></div></div></div></footer>
+<li>The code samples have not been compiled. Module Federation notes, ag-Grid calls and Zustand usage come from general knowledge and were not checked for this guide.</li></ul></div><div><ul id="src"></ul></div></section>
+
+</main></div>
 
 <style>
-#tour{background:var(--n);border-color:var(--n);color:#0b1433;font-weight:700}
-.lit{position:relative;z-index:20;border-radius:6px;outline:3px solid var(--n);outline-offset:8px;box-shadow:0 0 0 8px var(--bg),0 0 0 200vmax rgba(3,6,18,.72);background:var(--bg)}
-nav.lit{outline-offset:-3px;box-shadow:0 0 0 200vmax rgba(3,6,18,.72);background:var(--deep)}
-@media(min-width:900px){nav.lit{position:sticky}}
-#tip{position:fixed;z-index:30;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(480px,calc(100vw - 32px));background:var(--ink);color:#0b1433;border-radius:10px;padding:18px 20px;box-shadow:0 10px 40px #000a}
-#tip[hidden]{display:none}#tip h3{margin-bottom:6px}#tip p{font-size:15.5px;line-height:1.5}#tip .row{margin-top:14px}
-#tip button{border-color:#8d97bd;color:#0b1433}#tip button:hover{background:#dce1f5}#tip button:focus-visible{outline-color:#3b4fd8}
-#tip #tn,#tip #tn:hover{background:#0b1433;color:#fff;border-color:#0b1433}#tip small{font-size:14px;margin-left:auto}
+.lit{position:relative;z-index:20;border-radius:6px;outline:4px solid var(--n);outline-offset:8px;box-shadow:0 0 0 8px var(--bg),0 0 0 200vmax rgba(4,8,25,.74);background:var(--bg)}
+#rail.lit,#jump.lit{position:sticky;outline-offset:-1px;box-shadow:0 0 0 200vmax rgba(4,8,25,.74)}
+#tip{position:fixed;z-index:30;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(480px,calc(100vw - 32px));background:#fff;color:var(--navy);border-radius:10px;padding:18px 20px;box-shadow:0 10px 40px #0009}
+#tip[hidden]{display:none}#tip h3{margin-bottom:6px}#tip h3:focus{outline:0}#tip p{font-size:15.5px;line-height:1.5}#tip .row{margin-top:14px}
+#tip button{background:#fff;border-color:#aab4d8;color:var(--navy)}#tip button:focus-visible{outline-color:#2740b8}#tip #tn{background:var(--navy);color:#fff;border-color:var(--navy)}#tip small{font-size:14px;margin-left:auto}
 </style>
 <div id="tip" role="dialog" aria-labelledby="th" aria-describedby="tp" hidden><h3 id="th" tabindex="-1"></h3><p id="tp"></p><div class="row"><button id="tn">Next</button><button id="tb">Back</button><button id="tx">Close</button><small id="tc"></small></div></div>
 
@@ -170,7 +181,7 @@ function flow(){
  $('flow').className=fw;
  $('flow').innerHTML=x.f.map(([a,b,t],i)=>{const same=a===b,l=Math.min(a,b),r=Math.max(a,b);
   const col=same?`${pos[a]}/span 2`:`${pos[l]+1}/${pos[r]+1}`;
-  return `<div class="st ${i<=at?'on':''} ${i===at?'at':''}"><div class="${same?'':'ar '+(b>a?'r':'l')}" style="grid-column:${col}">${esc(t)}</div></div>`}).join('');
+  return `<div class="st ${i<=at?'on':''} ${i===at?'at':''}"><div class="${same?(a?'':'l0'):'ar '+(b>a?'r':'l')}" style="grid-column:${col}">${esc(t)}</div></div>`}).join('');
  $('say').className='say '+fw;$('say').innerHTML=`<b>${F[fw]}.</b> ${esc(x.y)}`;
  $('prev').disabled=at===0;$('next').disabled=at===x.f.length-1;$('play').textContent=timer?'Pause':'Play';
 }
@@ -386,7 +397,7 @@ function AmendForm({ id }: { id: string }) {
     </form>
   )
 }`],
-w:['Actions sit beside the loader. Form handles issues and preserved fields, and works without JavaScript. The guide I read shows no pending flag for Form, so the button is not disabled here.',String.raw`export const actions = {
+w:['Actions sit beside the loader. Form handles issues and preserved fields, and works without JavaScript.',String.raw`export const actions = {
   amend: action({
     preserve: ['qty'],
     async handler(
@@ -412,11 +423,16 @@ export default function Order({ actions }: Route.Props) {
         return <>
           <input name="qty" defaultValue={qty?.value} />
           {qty?.error && <p role="alert">{qty.error}</p>}
-          <button>Save</button>
+          <SaveButton />
         </>
       }}
     </Form>
   )
+}
+
+function SaveButton() {
+  const { pending } = useFormStatus()
+  return <button disabled={pending}>Save</button>
 }`],
 d:'Waypoint has the most complete form story out of the box. Start asks for more wiring but fits optimistic, grid-style editing better than page forms.'},
 {id:'caching',nav:'Caching',h:'Caching is Next.js’s strength and its steepest learning curve',p:'Next.js caches on the server and shares results between users. Start caches in each user’s browser. Waypoint leaves caching to RTK Query.',sc:'Instrument reference data changes once a day and is read on every page. An amended order must show its new value at once.',
@@ -446,8 +462,8 @@ s:['Set a freshness window per route, or hand the job to TanStack Query.',String
 
 // After a change
 await router.invalidate()`],
-w:['Register an RTK Query API. The loader fills the cache, and the browser reuses it.',String.raw`// store.ts exports this factory
-const createStore = defineStore({ apis: [refApi] })
+w:['Register an RTK Query API. The loader fills the cache, and the browser reuses it.',String.raw`// store.ts
+export default defineStore({ apis: [refApi] })
 
 // routes/instruments.tsx
 export async function loader({ store }: Route.LoaderArgs) {
@@ -606,8 +622,8 @@ function Header() {
   const count = useDesk((s) => s.selected.length)
   return <p>{count} selected</p>
 }`],
-w:['Add a slice. A selector can join it with loader data and rerun without a request.',String.raw`// store.ts exports this factory
-const createStore = defineStore({
+w:['Add a slice. A selector can join it with loader data and rerun without a request.',String.raw`// store.ts
+export default defineStore({
   reducer: { desk: deskSlice.reducer },
 })
 
@@ -844,14 +860,35 @@ Docs          Guides are good; API reference is
 Known gap     Route and component typing (issue 124)`],
 d:'Any framework that uses Server Components also inherits that protocol’s security history, including the critical December 2025 advisory. That applies to Next.js and to Waypoint, and to Start if you opt in.'}
 ];
+/* where each blank-line-separated block of a sample runs: s server, x both, b browser, c config */
+const Z={routing:{n:'sc',s:'xxx',w:'ccx'},url:{n:'ss',s:'xx',w:'ssx'},loading:{n:'s',s:'sxx',w:'sx'},mutations:{n:'sx',s:'sx',w:'sxx'},caching:{n:'sss',s:'xxb',w:'xsx'},streaming:{n:'ss',s:'xx',w:'sxxx'},rsc:{n:'ss',s:'ssx',w:'cs'},state:{n:'xxx',s:'xx',w:'xxx'},live:{n:'sx',s:'xb',w:'sx'},auth:{n:'sss',s:'ss',w:'ss'},errors:{n:'ssx',s:'x',w:'ssxxx'},build:{n:'cc',s:'cc',w:'ccc'}};
+/* official docs and example projects per topic: [[label,url]...], [example,url] */
+const D={"routing": {"n": [[["Layouts and pages", "https://nextjs.org/docs/app/getting-started/layouts-and-pages"], ["typedRoutes", "https://nextjs.org/docs/app/api-reference/config/next-config-js/typedRoutes"]], ["blog-starter", "https://github.com/vercel/next.js/tree/canary/examples/blog-starter"]], "s": [[["Path params", "https://tanstack.com/router/latest/docs/guide/path-params"], ["Type safety", "https://tanstack.com/router/latest/docs/guide/type-safety"]], ["basic-file-based", "https://github.com/TanStack/router/tree/main/examples/react/basic-file-based"]], "w": [[["Routing", "https://waypoint.reduxjs.org/docs/guides/routing/"], ["File-based routing", "https://waypoint.reduxjs.org/docs/guides/file-based-routing/"]], ["file-routing", "https://github.com/reduxjs/redux-waypoint/tree/main/examples/file-routing"]]}, "url": {"n": [[["Page props", "https://nextjs.org/docs/app/api-reference/file-conventions/page"], ["useSearchParams", "https://nextjs.org/docs/app/api-reference/functions/use-search-params"]], null], "s": [[["Search params", "https://tanstack.com/router/latest/docs/guide/search-params"]], ["search-validator-adapters", "https://github.com/TanStack/router/tree/main/examples/react/search-validator-adapters"]], "w": [[["Route and search parameters", "https://waypoint.reduxjs.org/docs/guides/parameters/"]], ["file-routing", "https://github.com/reduxjs/redux-waypoint/tree/main/examples/file-routing"]]}, "loading": {"n": [[["Fetching data", "https://nextjs.org/docs/app/getting-started/fetching-data"]], null], "s": [[["Data loading", "https://tanstack.com/router/latest/docs/guide/data-loading"], ["Execution model", "https://tanstack.com/start/latest/docs/framework/react/guide/execution-model"]], ["start-basic", "https://github.com/TanStack/router/tree/main/examples/react/start-basic"]], "w": [[["Loaders and selectors", "https://waypoint.reduxjs.org/docs/guides/data/"]], ["basic", "https://github.com/reduxjs/redux-waypoint/tree/main/examples/basic"]]}, "mutations": {"n": [[["Mutating data", "https://nextjs.org/docs/app/getting-started/mutating-data"], ["Forms", "https://nextjs.org/docs/app/guides/forms"]], ["next-forms", "https://github.com/vercel/next.js/tree/canary/examples/next-forms"]], "s": [[["Server functions", "https://tanstack.com/start/latest/docs/framework/react/guide/server-functions"], ["Data mutations", "https://tanstack.com/router/latest/docs/guide/data-mutations"]], ["start-trellaux", "https://github.com/TanStack/router/tree/main/examples/react/start-trellaux"]], "w": [[["Actions", "https://waypoint.reduxjs.org/docs/guides/actions/"], ["Forms and validation", "https://waypoint.reduxjs.org/docs/guides/forms-and-validation/"]], ["forms", "https://github.com/reduxjs/redux-waypoint/tree/main/examples/forms"]]}, "caching": {"n": [[["Caching", "https://nextjs.org/docs/app/getting-started/caching"], ["How revalidation works", "https://nextjs.org/docs/app/guides/how-revalidation-works"]], ["cache-handler-redis", "https://github.com/vercel/next.js/tree/canary/examples/cache-handler-redis"]], "s": [[["Preloading", "https://tanstack.com/router/latest/docs/guide/preloading"], ["TanStack Query in Start", "https://tanstack.com/start/latest/docs/framework/react/guide/tanstack-query"]], ["start-basic-react-query", "https://github.com/TanStack/router/tree/main/examples/react/start-basic-react-query"]], "w": [[["RTK Query", "https://waypoint.reduxjs.org/docs/guides/rtk-query/"], ["Revalidation", "https://waypoint.reduxjs.org/docs/guides/revalidation/"]], ["rtk-query", "https://github.com/reduxjs/redux-waypoint/tree/main/examples/rtk-query"]]}, "streaming": {"n": [[["Streaming", "https://nextjs.org/docs/app/guides/streaming"]], null], "s": [[["Deferred data loading", "https://tanstack.com/router/latest/docs/guide/deferred-data-loading"]], ["deferred-data", "https://github.com/TanStack/router/tree/main/examples/react/deferred-data"]], "w": [[["Streaming and Suspense", "https://waypoint.reduxjs.org/docs/guides/streaming/"]], ["streaming", "https://github.com/reduxjs/redux-waypoint/tree/main/examples/streaming"]]}, "rsc": {"n": [[["Server and Client Components", "https://nextjs.org/docs/app/getting-started/server-and-client-components"], ["The server and client boundary", "https://nextjs.org/docs/app/guides/server-and-client-boundary"]], ["mdx", "https://github.com/vercel/next.js/tree/canary/examples/mdx"]], "s": [[["Server Components", "https://tanstack.com/start/latest/docs/framework/react/guide/server-components"]], ["start-rscs", "https://github.com/TanStack/router/tree/main/examples/react/start-rscs"]], "w": [[["React Server Components", "https://waypoint.reduxjs.org/docs/guides/react-server-components/"]], ["rsc", "https://github.com/reduxjs/redux-waypoint/tree/main/examples/rsc"]]}, "state": {"n": [[["Preserving UI state", "https://nextjs.org/docs/app/guides/preserving-ui-state"]], ["with-zustand", "https://github.com/vercel/next.js/tree/canary/examples/with-zustand"]], "s": [[["Router context", "https://tanstack.com/router/latest/docs/guide/router-context"]], null], "w": [[["Adding Redux", "https://waypoint.reduxjs.org/docs/guides/redux/"]], ["storefront", "https://github.com/reduxjs/redux-waypoint/tree/main/examples/storefront"]]}, "live": {"n": [[["Client-side data fetching", "https://nextjs.org/docs/app/guides/client-side-data-fetching"]], ["with-mqtt-js", "https://github.com/vercel/next.js/tree/canary/examples/with-mqtt-js"]], "s": [[["Selective SSR", "https://tanstack.com/start/latest/docs/framework/react/guide/selective-ssr"], ["Streaming from server functions", "https://tanstack.com/start/latest/docs/framework/react/guide/streaming-data-from-server-functions"]], ["start-streaming-data-from-server-functions", "https://github.com/TanStack/router/tree/main/examples/react/start-streaming-data-from-server-functions"]], "w": [[["Adding Redux", "https://waypoint.reduxjs.org/docs/guides/redux/"]], ["activity-feed", "https://github.com/reduxjs/redux-waypoint/tree/main/examples/activity-feed"]]}, "auth": {"n": [[["Authentication", "https://nextjs.org/docs/app/guides/authentication"], ["Data security", "https://nextjs.org/docs/app/guides/data-security"]], ["with-iron-session-cache-components", "https://github.com/vercel/next.js/tree/canary/examples/with-iron-session-cache-components"]], "s": [[["Authentication", "https://tanstack.com/start/latest/docs/framework/react/guide/authentication"], ["Middleware", "https://tanstack.com/start/latest/docs/framework/react/guide/middleware"]], ["start-basic-auth", "https://github.com/TanStack/router/tree/main/examples/react/start-basic-auth"]], "w": [[["Authentication", "https://waypoint.reduxjs.org/docs/guides/authentication/"], ["Middleware", "https://waypoint.reduxjs.org/docs/guides/server/"]], ["middleware", "https://github.com/reduxjs/redux-waypoint/tree/main/examples/middleware"]]}, "errors": {"n": [[["Error handling", "https://nextjs.org/docs/app/getting-started/error-handling"], ["not-found", "https://nextjs.org/docs/app/api-reference/file-conventions/not-found"]], null], "s": [[["Error boundaries", "https://tanstack.com/start/latest/docs/framework/react/guide/error-boundaries"], ["Not found errors", "https://tanstack.com/router/latest/docs/guide/not-found-errors"]], null], "w": [[["Pending states and error boundaries", "https://waypoint.reduxjs.org/docs/guides/pending-and-errors/"]], ["managed-components", "https://github.com/reduxjs/redux-waypoint/tree/main/examples/managed-components"]]}, "build": {"n": [[["Self-hosting", "https://nextjs.org/docs/app/guides/self-hosting"], ["Static exports", "https://nextjs.org/docs/app/guides/static-exports"], ["Turbopack migration", "https://nextjs.org/docs/app/guides/migrating/turbopack"]], ["with-docker", "https://github.com/vercel/next.js/tree/canary/examples/with-docker"]], "s": [[["Hosting", "https://tanstack.com/start/latest/docs/framework/react/guide/hosting"], ["SPA mode", "https://tanstack.com/start/latest/docs/framework/react/guide/spa-mode"]], ["start-basic-rsbuild", "https://github.com/TanStack/router/tree/main/examples/react/start-basic-rsbuild"]], "w": [[["Production builds", "https://waypoint.reduxjs.org/docs/guides/deployment/"], ["Deploying to Node.js", "https://waypoint.reduxjs.org/docs/guides/deploying-to-node/"]], null]}, "maturity": {"n": [[["Upgrading to 16", "https://nextjs.org/docs/app/guides/upgrading/version-16"], ["Support policy", "https://nextjs.org/support-policy"]], null], "s": [[["Migrating from the release candidate", "https://tanstack.com/start/latest/docs/framework/react/migrate-from-release-candidate"], ["Start vs Next.js, by TanStack", "https://tanstack.com/start/latest/docs/framework/react/start-vs-nextjs"]], null], "w": [[["Installation and versions", "https://waypoint.reduxjs.org/docs/getting-started/installation/"], ["API reference", "https://waypoint.reduxjs.org/docs/api/"]], null]}};
+const out=(t,u)=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const links=(a,k)=>{const [d,e]=D[a.id][k];return `<div class="lk"><p><b>Official docs</b>${d.map(x=>out(...x)).join("")}</p>${e?`<p><b>Example project</b>${out(...e)}</p>`:""}</div>`};
+const ZN={s:'Server',x:'Both',b:'Browser',c:'Config'};
 const KW=/^(import|from|export|default|async|await|function|const|let|return|if|throw|new|type|typeof|null|true|false)$/;
 const hi=c=>{let o='',i=0;for(const m of c.matchAll(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('[^'\n]*'|"[^"\n]*")|([A-Za-z_$][\w$]*)/g)){o+=esc(c.slice(i,m.index));const t=esc(m[0]);o+=m[1]?`<span class="m">${t}</span>`:m[2]?`<span class="q">${t}</span>`:KW.test(m[0])?`<span class="k">${t}</span>`:t;i=m.index+m[0].length}return o+esc(c.slice(i))};
-$('aspects').innerHTML=A.map((a,i)=>`<section class="band asp" id="${a.id}"><div class="in"><div class="top"><h2>${a.h}</h2><p>${esc(a.p)}</p><p class="sc"><b>Scenario</b>${esc(a.sc)}</p></div><div class="row tools"><div class="row" role="group" aria-label="Framework">${K.map(k=>btn(k,F[k],false,'fw '+k,'data-fw')).join('')}</div><button data-all aria-pressed="false">Show all three</button></div><div class="panes">${K.map(k=>`<div class="pane ${k}" data-p="${k}"><h3>${F[k]}</h3><p>${esc(a[k][0])}</p><div class="cw"><pre tabindex="0"><code>${a.id==='maturity'?esc(a[k][1]):hi(a[k][1])}</code></pre><button data-copy="${i}${k}">Copy</button></div></div>`).join('')}</div><p class="dif"><b>What it means.</b> ${esc(a.d)}</p></div></section>`).join('');
-$('nav').innerHTML=[['verdict','Summary'],['choose','Chooser'],...A.map(a=>[a.id,a.nav]),['matrix','Full table'],['before','Before you commit']].map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
+function sample(a,k){
+ const src=a[k][1];
+ if(!Z[a.id]){const d=[];for(const l of src.split('\n')){const m=l.match(/^(\S.*?)\s{2,}(.*)$/);if(m)d.push([m[1],m[2]]);else d[d.length-1][1]+=(/^[A-Z]/.test(l.trim())?'. ':' ')+l.trim()}return `<dl>${d.map(([t,v])=>`<dt>${esc(t)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`}
+ const bl=src.split(/\n\n/),z=Z[a.id][k];if(bl.length!==z.length)console.error('zones',a.id,k,bl.length);
+ const g=[];bl.forEach((t,i)=>{const p=g[g.length-1];if(p&&p.z===z[i])p.t+='\n\n'+t;else g.push({z:z[i],t})});
+ return g.map(x=>`<div class="z z${x.z}"><small>${ZN[x.z]}</small><pre tabindex="0"><code>${hi(x.t)}</code></pre></div>`).join('');
+}
+$('aspects').innerHTML=A.map((a,i)=>`<section class="sec asp" id="${a.id}"><h2>${a.h}</h2><p class="lead">${esc(a.p)}</p><p class="sc"><b>Scenario</b>${esc(a.sc)}</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework">${K.map(k=>`<button class="opt fw ${k}" data-fw="${k}" aria-pressed="false"><b>${F[k]}</b>${esc(a[k][0])}</button>`).join('')}<button class="allb" data-all>Show all three</button></div><div class="cods">${K.map(k=>`<div class="pane ${k}" data-p="${k}"><div class="pb"><span>${F[k]}</span>${Z[a.id]?`<button data-copy="${i}${k}">Copy code</button>`:'<span style="min-height:44px"></span>'}</div>${sample(a,k)}${links(a,k)}</div>`).join('')}</div></div><p class="dif"><b>What it means.</b> ${esc(a.d)}</p></section>`).join('');
+const S=[['verdict','Summary'],['choose','Chooser'],...A.map(a=>[a.id,a.nav]),['matrix','Full table'],['before','Before you commit'],['docs','Docs and examples'],['sources','Sources']];
+$('rail').innerHTML=S.map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
+$('jsel').innerHTML=S.map(([i,t])=>`<option value="${i}">${t}</option>`).join('');
+$('jsel').onchange=e=>$(e.target.value).scrollIntoView();
+let cur='',wait=0;
+function where(){wait=0;let c=S[1][0];for(const [i] of S)if(i!=='verdict'&&$(i).getBoundingClientRect().top<innerHeight*.35)c=i;if(innerHeight+scrollY>document.documentElement.scrollHeight-4)c='sources';if(c===cur)return;cur=c;$('jsel').value=c;
+ for(const a of $('rail').children)a.hash==='#'+c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}
+addEventListener('scroll',()=>{if(!wait)wait=requestAnimationFrame(where)},{passive:true});
 function sync(){
  document.body.classList.toggle('all',all);
  document.querySelectorAll('#aspects [data-fw]').forEach(b=>b.setAttribute('aria-pressed',!all&&b.dataset.fw===fw));
- document.querySelectorAll('[data-all]').forEach(b=>b.setAttribute('aria-pressed',all));
+ document.querySelectorAll('[data-all]').forEach(b=>{b.textContent=all?'Show one at a time':'Show all three'});
  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.p===fw));
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -860,7 +897,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if('all' in d){const top=b.getBoundingClientRect().top;all=!all;sync();mem.all=all;save();scrollBy({top:b.getBoundingClientRect().top-top,behavior:'instant'})}
  else if(d.pre){on=new Set(P[d.pre]);mem.on=[...on];save();choose();document.querySelector(`[data-pre="${d.pre}"]`).focus()}
  else if(d.need){on.has(d.need)?on.delete(d.need):on.add(d.need);mem.on=[...on];save();choose();document.querySelector(`[data-need="${d.need}"]`).focus()}
- else if(d.copy){const k=d.copy.slice(-1),c=A[+d.copy.slice(0,-1)][k][1];const say=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy',1500)};try{navigator.clipboard.writeText(c).then(()=>say('Copied'),()=>say('Select and copy'))}catch(x){say('Select and copy')}}
+ else if(d.copy){const k=d.copy.slice(-1),c=A[+d.copy.slice(0,-1)][k][1];const say=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy code',1500)};try{navigator.clipboard.writeText(c).then(()=>say('Copied'),()=>say('Select and copy'))}catch(x){say('Select and copy')}}
 });
 const X=[
 ['Default model','Server Components','Client-style router, explicit server calls','Server loaders plus a Redux store'],
@@ -871,7 +908,7 @@ const X=[
 ['Mutations','Server Actions','createServerFn','Route actions and Form'],
 ['After a save','You pick updateTag, revalidateTag, revalidatePath or refresh','You invalidate the router or query','Page reloads its data by default'],
 ['Caching','Shared server cache, plus client cache','Browser cache with staleTime; TanStack Query','RTK Query; no loader cache documented'],
-['Preloading','Built in','Built in, for example on hover','Not covered in the pages I read'],
+['Preloading','Built in','Built in, for example on hover','None found in the docs or source'],
 ['Streaming','Suspense','Await or Suspense','Promises, Pending and Suspense'],
 ['Server Components','Core','Experimental, opt-in','Built in through .server.tsx'],
 ['Client state','Bring your own','Bring your own','Redux, hydrated for you'],
@@ -884,14 +921,15 @@ $('src').innerHTML=[['Introducing Redux Waypoint','https://waypoint.reduxjs.org/
 const T=[
 ['.ctl','Pick a moment and a framework','The first group sets what the user is doing, such as clicking a link. The second group sets the framework. The diagram below changes to match.'],
 ['#stp','Step through the diagram','Next step moves one action at a time, and Play runs through them all. The bright bar is the current step; arrows show data moving between browser, server and database.'],
-['#nav','Jump to a topic','Each link goes to one section. Swipe or scroll this bar sideways to reach the later topics.'],
+['nav','Jump to a topic','Use this menu to go straight to a section. It follows along as you scroll, so you can always see where you are.'],
 ['#pre','Find your best fit','Choose a preset close to your app, then switch individual needs on or off below it. The bars and reasons update as you go.'],
-['#routing .tools','Compare the code','Every topic has these buttons. Pick one framework, or choose Show all three to see them together. Your choice carries over to the other topics, and each sample has a Copy button.'],
+['#key','Read the colours','The background of each code block tells you where it runs. The diagram at the top uses the same colours for the browser and the server.'],
+['#routing .tabs','Compare the code','Every topic has these three options. Pick one to see its code, or choose Show all three. Your choice carries over to the other topics. Links to the official docs and an example project sit under the code.'],
 ['#matrix h2','See it all at once','This table sums up every aspect in one place. The section after it lists what to test before you commit.']];
 let ti=-1;const lit=()=>document.querySelector('.lit')?.classList.remove('lit');
 function tour(i){
- lit();ti=i;const x=T[i],q=x[0]==='#nav'?document.querySelector('nav'):document.querySelector(x[0]);
- q.classList.add('lit');q.scrollIntoView({block:'center'});
+ lit();ti=i;const x=T[i],q=x[0]==='nav'?($('rail').offsetParent?$('rail'):$('jump')):document.querySelector(all&&x[0]==='#routing .tabs'?'#routing .allb':x[0]);
+ q.classList.add('lit');const tall=q.offsetHeight>innerHeight*.45;if(x[0]==='nav')$('choose').scrollIntoView();else q.scrollIntoView({block:tall?'start':'center'});
  $('tip').hidden=false;$('th').textContent=x[1];$('tp').textContent=x[2];$('tc').textContent=`${i+1} of ${T.length}`;
  $('tb').disabled=i===0;$('tn').textContent=i===T.length-1?'Finish':'Next';$('th').focus({preventScroll:true});
 }
@@ -899,7 +937,7 @@ function endTour(top){lit();ti=-1;$('tip').hidden=true;$('tour').focus({preventS
 $('tour').onclick=()=>tour(0);$('tb').onclick=()=>tour(ti-1);$('tx').onclick=()=>endTour(false);
 $('tn').onclick=()=>ti===T.length-1?endTour(true):tour(ti+1);
 addEventListener('keydown',e=>{if(ti<0)return;if(e.key==='Escape')endTour(false);else if(e.key==='ArrowRight'&&ti<T.length-1)tour(ti+1);else if(e.key==='ArrowLeft'&&ti>0)tour(ti-1)});
-flow();choose();sync();
+flow();choose();sync();where();
 if(location.hash){const t=$(location.hash.slice(1));if(t)t.scrollIntoView()}
 }
 </script></body></html>
