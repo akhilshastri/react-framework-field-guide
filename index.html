@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>React framework field guide</title>
-<meta name="description" content="Interactive comparison guide to three full-stack React frameworks: Next.js, TanStack Start and Redux Waypoint. Readers step through request flows, switch code samples between frameworks for thirteen topics such as data loading, caching, streaming and live feeds, and use a weighted chooser. A guided tour explains the controls. White, blue and navy surfaces show whether code runs in the browser or on the server.">
+<title>Next.js vs TanStack Start vs Redux Waypoint: 2026 comparison</title>
+<meta name="description" content="Interactive comparison of Next.js, TanStack Start and Redux Waypoint: routing, data loading, caching, Server Components and more, with code for each.">
+<link rel="canonical" href="https://akhilshastri.github.io/react-framework-field-guide/">
+<meta name="author" content="Akhil Shastri">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:url" content="https://akhilshastri.github.io/react-framework-field-guide/"><meta property="og:title" content="Next.js vs TanStack Start vs Redux Waypoint: 2026 comparison"><meta property="og:description" content="Interactive comparison of Next.js, TanStack Start and Redux Waypoint: routing, data loading, caching, Server Components and more, with code for each.">
+<meta property="og:image" content="https://akhilshastri.github.io/react-framework-field-guide/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Next.js, TanStack Start and Redux Waypoint compared">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Next.js vs TanStack Start vs Redux Waypoint: 2026 comparison", "description": "Interactive comparison of Next.js, TanStack Start and Redux Waypoint: routing, data loading, caching, Server Components and more, with code for each.", "url": "https://akhilshastri.github.io/react-framework-field-guide/", "mainEntityOfPage": "https://akhilshastri.github.io/react-framework-field-guide/", "image": "https://akhilshastri.github.io/react-framework-field-guide/og.png", "inLanguage": "en", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Akhil Shastri", "url": "https://github.com/akhilshastri"}, "about": [{"@type": "SoftwareApplication", "name": "Next.js", "url": "https://nextjs.org", "applicationCategory": "DeveloperApplication"}, {"@type": "SoftwareApplication", "name": "TanStack Start", "url": "https://tanstack.com/start", "applicationCategory": "DeveloperApplication"}, {"@type": "SoftwareApplication", "name": "Redux Waypoint", "url": "https://waypoint.reduxjs.org", "applicationCategory": "DeveloperApplication"}]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap">
 <style>
@@ -42,10 +49,10 @@ code,pre{font-family:"Red Hat Mono",ui-monospace,monospace}code{font-size:.92em;
 <div class="top"><h1>Next.js, TanStack Start and Redux Waypoint, compared by where the code runs</h1></div>
 <p>Most differences come from one choice: what happens in the browser and what happens on the server. Pick a moment and a framework, then step through it.</p>
 <div class="row" style="margin-top:14px"><button id="tour">Show me how to use this page</button></div>
-<div class="ctl"><div><p class="lab" id="l1">What the user does</p><div class="row" id="mo" role="group" aria-labelledby="l1"></div></div><div><p class="lab" id="l2">Framework</p><div class="row" id="ff" role="group" aria-labelledby="l2"></div></div></div>
+<div class="ctl"><div><p class="lab" id="l1">What the user does</p><div class="row" id="mo" role="group" aria-labelledby="l1"><button data-mo="first" class="" aria-pressed="false">First visit</button><button data-mo="click" class="" aria-pressed="true">Click a link</button><button data-mo="save" class="" aria-pressed="false">Save a change</button><button data-mo="tick" class="" aria-pressed="false">Live price tick</button></div></div><div><p class="lab" id="l2">Framework</p><div class="row" id="ff" role="group" aria-labelledby="l2"><button data-fw="n" class="fw n" aria-pressed="false">Next.js</button><button data-fw="s" class="fw s" aria-pressed="true">TanStack Start</button><button data-fw="w" class="fw w" aria-pressed="false">Redux Waypoint</button></div></div></div>
 </div>
-<div class="stage"><div class="lanes"><span>Browser</span><span>App server</span><span>Database or feed</span></div><div id="flow"></div></div>
-<div class="under gut"><div class="row" id="stp"><button id="prev">Previous step</button><button id="next">Next step</button><button id="play">Play</button></div><p class="say" id="say" aria-live="polite"></p></div></header>
+<div class="stage"><div class="lanes"><span>Browser</span><span>App server</span><span>Database or feed</span></div><div id="flow"><div class="st on at"><div class="l0" style="grid-column:1/span 2">Runs the loader in the browser</div></div><div class="st  "><div class="l0" style="grid-column:1/span 2">Data still fresh in the router cache? Stop here</div></div><div class="st  "><div class="ar r" style="grid-column:2/4">Calls the server function</div></div><div class="st  "><div class="ar r" style="grid-column:4/6">Query order 7</div></div><div class="st  "><div class="ar l" style="grid-column:4/6">Row</div></div><div class="st  "><div class="ar l" style="grid-column:2/4">Serialized data</div></div><div class="st  "><div class="l0" style="grid-column:1/span 2">Renders the route</div></div></div></div>
+<div class="under gut"><div class="row" id="stp"><button id="prev">Previous step</button><button id="next">Next step</button><button id="play">Play</button></div><p class="say" id="say" aria-live="polite"><b>TanStack Start.</b> Set staleTime and a revisit can finish with no server request at all. Without it, the router refreshes the data.</p></div></header>
 
 <style>
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));color:var(--navy)}.trio>div{background:var(--c);padding:clamp(24px,3vw,44px) max(18px,3vw)}
@@ -78,10 +85,10 @@ code,pre{font-family:"Red Hat Mono",ui-monospace,monospace}code{font-size:.92em;
 .zs{background:var(--server);color:#fff;--k:#b4c8ff;--q:#f7e463;--m:#c3cff8}.zx{background:var(--both);color:var(--ink);--k:light-dark(#2038a8,#a9c1ff);--q:light-dark(#8a2f12,#f7e463);--m:light-dark(#4a5788,#b7c2ea)}
 .zb{background:var(--browser);color:var(--navy);--k:#2038a8;--q:#8a2f12;--m:#4a5788}.zc{background:var(--conf);color:var(--ink);--k:light-dark(#2038a8,#a9c1ff);--q:light-dark(#8a2f12,#f7e463);--m:light-dark(#50597a,#b7c2ea)}
 </style>
-<div class="shell gut"><nav id="rail" aria-label="Sections"></nav><main>
-<div id="jump"><label for="jsel">Go to</label><select id="jsel"></select></div>
+<div class="shell gut"><nav id="rail" aria-label="Sections"><a href="#verdict">Summary</a><a href="#choose" aria-current="true">Chooser</a><a href="#routing">Routing</a><a href="#url">URL state</a><a href="#loading">Data loading</a><a href="#mutations">Mutations</a><a href="#caching">Caching</a><a href="#streaming">Streaming</a><a href="#rsc">Server Components</a><a href="#state">Client state</a><a href="#live">Live feeds</a><a href="#auth">Auth</a><a href="#errors">Errors</a><a href="#build">Build and deploy</a><a href="#maturity">Maturity</a><a href="#matrix">Full table</a><a href="#before">Before you commit</a><a href="#docs">Docs and examples</a><a href="#sources">Sources</a></nav><main>
+<div id="jump"><label for="jsel">Go to</label><select id="jsel"><option value="verdict">Summary</option><option value="choose">Chooser</option><option value="routing">Routing</option><option value="url">URL state</option><option value="loading">Data loading</option><option value="mutations">Mutations</option><option value="caching">Caching</option><option value="streaming">Streaming</option><option value="rsc">Server Components</option><option value="state">Client state</option><option value="live">Live feeds</option><option value="auth">Auth</option><option value="errors">Errors</option><option value="build">Build and deploy</option><option value="maturity">Maturity</option><option value="matrix">Full table</option><option value="before">Before you commit</option><option value="docs">Docs and examples</option><option value="sources">Sources</option></select></div>
 <section class="sec" id="choose"><h2>Which one fits your app?</h2><p class="lead">Start from a preset, then switch needs on or off. The weights are my judgement from the documented features, not a benchmark, so read the reasons rather than the score.</p>
-<div class="cho"><div><p class="lab">Presets</p><div class="row" id="pre"></div><p class="lab">What the app needs</p><div class="row" id="needs"></div></div><div id="score" aria-live="polite"></div></div></section>
+<div class="cho"><div><p class="lab">Presets</p><div class="row" id="pre"><button data-pre="Trading blotter" class="" aria-pressed="true">Trading blotter</button><button data-pre="Public content site" class="" aria-pressed="false">Public content site</button><button data-pre="Existing Redux app" class="" aria-pressed="false">Existing Redux app</button><button data-pre="Internal admin tool" class="" aria-pressed="false">Internal admin tool</button></div><p class="lab">What the app needs</p><div class="row" id="needs"><button data-need="live" class="" aria-pressed="true">Live data in a dense grid</button><button data-need="url" class="" aria-pressed="true">Filters and views in the URL</button><button data-need="seo" class="" aria-pressed="false">Public pages and search traffic</button><button data-need="content" class="" aria-pressed="false">Mostly content, little interaction</button><button data-need="redux" class="" aria-pressed="false">Large existing Redux Toolkit codebase</button><button data-need="tq" class="" aria-pressed="true">Already using TanStack Query</button><button data-need="static" class="" aria-pressed="false">Must run from static hosting</button><button data-need="prod" class="" aria-pressed="true">Production release within months</button><button data-need="nojs" class="" aria-pressed="false">Forms must work without JavaScript</button><button data-need="vite" class="" aria-pressed="false">Standardised on Vite</button></div></div><div id="score" aria-live="polite"><div class="bar s"><b><span style="all:unset">TanStack Start</span><span style="all:unset">12 of 12</span></b><i style="--p:100%"></i><span>For: Interactive screens are the default; Validated, typed search params; Same ecosystem as the router; Stable release with committed APIs.</span></div><div class="bar n"><b><span style="all:unset">Next.js</span><span style="all:unset">6 of 12</span></b><i style="--p:50%"></i><span>For: Stable release with committed APIs.</span></div><div class="bar w"><b><span style="all:unset">Redux Waypoint</span><span style="all:unset">0 of 12</span></b><i style="--p:0%"></i><span>Against: production release within months.</span></div></div></div></section>
 <div id="key"><p>In every code sample below, the background shows where that part runs.</p><div><span class="zs"><b>Server</b>Never reaches the browser.</span><span class="zx"><b>Both</b>Server for the first page, then the browser.</span><span class="zb"><b>Browser</b>Only on the user’s device.</span></div></div>
 
 <style>
@@ -100,7 +107,535 @@ dl{margin:0;padding:6px 18px 14px}dt{font-weight:700;margin-top:10px}dd{margin:0
 .all .cmp{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.all .tabs,.all .cods{display:contents}.all .pane{display:block;order:2;align-self:stretch}.all .opt{order:1;height:100%}.all .allb{order:0;grid-column:1/-1;justify-self:start}.all .pane pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 @media(max-width:900px){.all .cmp{grid-template-columns:minmax(0,1fr)}.all .opt{height:auto}.all .n{order:1}.all .s{order:2}.all .w{order:3}}
 </style>
-<div id="aspects"></div>
+<div id="aspects"><section class="sec asp" id="routing"><h2>Routing decides how much TypeScript can check</h2><p class="lead">All three support nested layouts and files as routes. They differ in how a route is declared, and in how much the compiler knows about links and parameters.</p><p class="sc"><b>Scenario</b>You rename /orders/$id to /orders/$orderId. Which links and param reads break at compile time rather than in production?</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>Folders define routes. Links are plain strings until you switch on typedRoutes; PageProps types the params.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>The route tree is generated and typed end to end. A wrong path or missing param is a compile error.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>Routes live in a routes.ts config, or in files if you leave the config out. Param names are checked against the path template.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="0n">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// app/orders/[orderId]/page.tsx</span>
+<span class="k">export</span> <span class="k">default</span> <span class="k">async</span> <span class="k">function</span> Page(
+  props: PageProps&lt;<span class="q">'/orders/[orderId]'</span>&gt;
+) {
+  <span class="k">const</span> { orderId } = <span class="k">await</span> props.params
+  <span class="k">return</span> &lt;OrderView id={orderId} /&gt;
+}</code></pre></div><div class="z zc"><small>Config</small><pre tabindex="0"><code><span class="m">// next.config.ts: check &lt;Link href&gt; too</span>
+<span class="k">const</span> nextConfig = { typedRoutes: <span class="k">true</span> }</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/getting-started/layouts-and-pages" target="_blank" rel="noopener">Layouts and pages</a><a href="https://nextjs.org/docs/app/api-reference/config/next-config-js/typedRoutes" target="_blank" rel="noopener">typedRoutes</a></p><p><b>Example project</b><a href="https://github.com/vercel/next.js/tree/canary/examples/blog-starter" target="_blank" rel="noopener">blog-starter</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="0s">Copy code</button></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="m">// src/routes/orders/$orderId.tsx</span>
+<span class="k">export</span> <span class="k">const</span> Route = createFileRoute(<span class="q">'/orders/$orderId'</span>)({
+  component: OrderPage,
+})
+
+<span class="k">function</span> OrderPage() {
+  <span class="k">const</span> { orderId } = Route.useParams()
+  <span class="k">return</span> &lt;OrderView id={orderId} /&gt;
+}
+
+<span class="m">// anywhere in the app</span>
+&lt;Link to=<span class="q">"/orders/$orderId"</span> params={{ orderId: <span class="q">'7'</span> }}&gt;
+  Order 7
+&lt;/Link&gt;</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/router/latest/docs/guide/path-params" target="_blank" rel="noopener">Path params</a><a href="https://tanstack.com/router/latest/docs/guide/type-safety" target="_blank" rel="noopener">Type safety</a></p><p><b>Example project</b><a href="https://github.com/TanStack/router/tree/main/examples/react/basic-file-based" target="_blank" rel="noopener">basic-file-based</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="0w">Copy code</button></div><div class="z zc"><small>Config</small><pre tabindex="0"><code><span class="m">// routes.ts</span>
+<span class="k">import</span> { defineRoutes, index, layout, route }
+  <span class="k">from</span> <span class="q">'@reduxjs/waypoint'</span>
+
+<span class="k">export</span> <span class="k">const</span> routes = defineRoutes([
+  index(<span class="q">'./routes/home.tsx'</span>),
+  layout(<span class="q">'./routes/desk.tsx'</span>, [
+    route(<span class="q">'orders'</span>, <span class="q">'./routes/orders.tsx'</span>),
+    route(<span class="q">'orders/:orderId'</span>, <span class="q">'./routes/order.tsx'</span>),
+  ]),
+])</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="m">// anywhere in the app</span>
+&lt;Link to=<span class="q">"/orders/:orderId"</span> params={{ orderId: <span class="q">'7'</span> }}&gt;
+  Order 7
+&lt;/Link&gt;</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/routing/" target="_blank" rel="noopener">Routing</a><a href="https://waypoint.reduxjs.org/docs/guides/file-based-routing/" target="_blank" rel="noopener">File-based routing</a></p><p><b>Example project</b><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples/file-routing" target="_blank" rel="noopener">file-routing</a></p></div></div></div></div><p class="dif"><b>What it means.</b> Start gives the strongest guarantees. Waypoint is the only one offering an explicit route config as the main style, which some large teams prefer to folder conventions.</p></section><section class="sec asp" id="url"><h2>Filters in the URL are where Start pulls ahead</h2><p class="lead">Dense screens need shareable state: desk, status, sort and page. The question is who parses, validates and types the query string.</p><p class="sc"><b>Scenario</b>A trader copies /orders?desk=fx&amp;page=2 to a colleague. Later, someone edits the link by hand to page=abc. The screen should fall back to page 1.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>Search params arrive as raw strings. You validate them yourself or add a library.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>Validation is part of the route, and every link and hook sees the resulting type.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>search is a parsed record: a string, or an array when a key repeats. Checking it is up to your loader.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="1n">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// app/orders/page.tsx</span>
+<span class="k">const</span> Search = z.object({
+  desk: z.string().<span class="k">default</span>(<span class="q">'all'</span>).catch(<span class="q">'all'</span>),
+  page: z.coerce.number().<span class="k">default</span>(1).catch(1),
+})
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">async</span> <span class="k">function</span> Page(
+  props: PageProps&lt;<span class="q">'/orders'</span>&gt;
+) {
+  <span class="k">const</span> { desk, page } = Search.parse(
+    <span class="k">await</span> props.searchParams
+  )
+  <span class="k">const</span> rows = <span class="k">await</span> listOrders(desk, page)
+  <span class="k">return</span> &lt;OrderTable rows={rows} /&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/api-reference/file-conventions/page" target="_blank" rel="noopener">Page props</a><a href="https://nextjs.org/docs/app/api-reference/functions/use-search-params" target="_blank" rel="noopener">useSearchParams</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="1s">Copy code</button></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">const</span> Route = createFileRoute(<span class="q">'/orders'</span>)({
+  validateSearch: z.object({
+    desk: z.string().<span class="k">default</span>(<span class="q">'all'</span>).catch(<span class="q">'all'</span>),
+    page: z.number().<span class="k">default</span>(1).catch(1),
+  }),
+  loaderDeps: ({ search }) =&gt; search,
+  loader: ({ deps }) =&gt; listOrders({ data: deps }),
+  component: Orders,
+})
+
+<span class="m">// typed updater: page is a number here</span>
+&lt;Link
+  <span class="k">from</span>=<span class="q">"/orders"</span>
+  search={(prev) =&gt; ({ ...prev, page: prev.page + 1 })}
+&gt;
+  Next page
+&lt;/Link&gt;</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/router/latest/docs/guide/search-params" target="_blank" rel="noopener">Search params</a></p><p><b>Example project</b><a href="https://github.com/TanStack/router/tree/main/examples/react/search-validator-adapters" target="_blank" rel="noopener">search-validator-adapters</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="1w">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> loader({ search }: Route.LoaderArgs) {
+  <span class="k">const</span> desk =
+    <span class="k">typeof</span> search.desk === <span class="q">'string'</span> ? search.desk : <span class="q">'all'</span>
+  <span class="k">const</span> n = Number(search.page)
+  <span class="k">const</span> page = Number.isSafeInteger(n) &amp;&amp; n &gt; 0 ? n : 1
+
+  <span class="k">return</span> { rows: <span class="k">await</span> listOrders(desk, page), desk, page }
+}</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code>&lt;Link to=<span class="q">"/orders"</span> search={{ desk: <span class="q">'fx'</span>, page: <span class="q">'2'</span> }}&gt;
+  FX desk
+&lt;/Link&gt;</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/parameters/" target="_blank" rel="noopener">Route and search parameters</a></p><p><b>Example project</b><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples/file-routing" target="_blank" rel="noopener">file-routing</a></p></div></div></div></div><p class="dif"><b>What it means.</b> If the URL is your main state container, this alone can justify Start.</p></section><section class="sec asp" id="loading"><h2>The same loader name means different things</h2><p class="lead">Next.js fetches inside components. Start and Waypoint both export a loader, but Start may run it in the browser and Waypoint never does.</p><p class="sc"><b>Scenario</b>An order page needs one row from a private database. The connection string must never reach the browser.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>Await the data in the component. There is no loader to wire up.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>Loaders are isomorphic. Put private work in a server function and call that from the loader.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>The Vite plugin strips loaders from the browser bundle, so querying directly is safe.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="2n">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// app/orders/[id]/page.tsx  (server only)</span>
+<span class="k">export</span> <span class="k">default</span> <span class="k">async</span> <span class="k">function</span> Page(
+  props: PageProps&lt;<span class="q">'/orders/[id]'</span>&gt;
+) {
+  <span class="k">const</span> { id } = <span class="k">await</span> props.params
+  <span class="k">const</span> order = <span class="k">await</span> db.orders.find(id)
+  <span class="k">if</span> (!order) notFound()
+  <span class="k">return</span> &lt;h1&gt;{order.symbol}&lt;/h1&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/getting-started/fetching-data" target="_blank" rel="noopener">Fetching data</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="2s">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="k">const</span> getOrder = createServerFn({ method: <span class="q">'GET'</span> })
+  .validator((id: string) =&gt; id)
+  .handler(({ data: id }) =&gt; db.orders.find(id))</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">const</span> Route = createFileRoute(<span class="q">'/orders/$id'</span>)({
+  <span class="m">// runs on the server AND in the browser</span>
+  loader: ({ params }) =&gt; getOrder({ data: params.id }),
+  component: OrderPage,
+})
+
+<span class="k">function</span> OrderPage() {
+  <span class="k">const</span> order = Route.useLoaderData()
+  <span class="k">return</span> &lt;h1&gt;{order.symbol}&lt;/h1&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/router/latest/docs/guide/data-loading" target="_blank" rel="noopener">Data loading</a><a href="https://tanstack.com/start/latest/docs/framework/react/guide/execution-model" target="_blank" rel="noopener">Execution model</a></p><p><b>Example project</b><a href="https://github.com/TanStack/router/tree/main/examples/react/start-basic" target="_blank" rel="noopener">start-basic</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="2w">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// routes/order.tsx</span>
+<span class="k">export</span> <span class="k">async</span> <span class="k">function</span> loader({ params }: Route.LoaderArgs) {
+  <span class="k">const</span> order = <span class="k">await</span> db.orders.find(params.id)
+  <span class="k">if</span> (!order) {
+    <span class="k">return</span> response({ order: <span class="k">null</span> }, { status: 404 })
+  }
+  <span class="k">return</span> { order }
+}</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">default</span> <span class="k">function</span> Order({ data }: Route.Props) {
+  <span class="k">if</span> (!data.order) <span class="k">return</span> &lt;p&gt;No such order.&lt;/p&gt;
+  <span class="k">return</span> &lt;h1&gt;{data.order.symbol}&lt;/h1&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/data/" target="_blank" rel="noopener">Loaders and selectors</a></p><p><b>Example project</b><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples/basic" target="_blank" rel="noopener">basic</a></p></div></div></div></div><p class="dif"><b>What it means.</b> The common Start mistake is a database call or secret placed directly in a loader. It works on first load, then breaks or leaks on navigation.</p></section><section class="sec asp" id="mutations"><h2>Forms show how much the framework does for you</h2><p class="lead">Each has a typed way to run code on the server after a user action. They differ in validation, pending state and whether the form works before JavaScript loads.</p><p class="sc"><b>Scenario</b>Amend an order quantity. Reject zero, keep what the user typed, and disable the button while saving.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>Server Actions plug into React’s own form hooks.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>A server function is a typed remote call. Pending and error state come from you, or from TanStack Query.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>Actions sit beside the loader. Form handles issues and preserved fields, and works without JavaScript.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="3n">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// app/orders/actions.ts</span>
+<span class="q">'use server'</span>
+<span class="k">export</span> <span class="k">async</span> <span class="k">function</span> amend(
+  id: string, _prev: unknown, form: FormData
+) {
+  <span class="k">await</span> verifySession()
+  <span class="k">const</span> qty = Number(form.get(<span class="q">'qty'</span>))
+  <span class="k">if</span> (!(qty &gt; 0)) {
+    <span class="k">return</span> { error: <span class="q">'Enter a quantity.'</span>,
+             qty: String(form.get(<span class="q">'qty'</span>)) }
+  }
+  <span class="k">await</span> db.orders.setQty(id, qty)
+  updateTag(<span class="q">'orders'</span>)
+  <span class="k">return</span> { error: <span class="k">null</span>, qty: String(qty) }
+}</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="m">// amend-form.tsx</span>
+<span class="q">'use client'</span>
+<span class="k">export</span> <span class="k">function</span> AmendForm({ id }: { id: string }) {
+  <span class="k">const</span> [state, action, pending] =
+    useActionState(amend.bind(<span class="k">null</span>, id), <span class="k">null</span>)
+  <span class="k">return</span> (
+    &lt;form action={action}&gt;
+      &lt;input name=<span class="q">"qty"</span> defaultValue={state?.qty} /&gt;
+      {state?.error &amp;&amp; &lt;p role=<span class="q">"alert"</span>&gt;{state.error}&lt;/p&gt;}
+      &lt;button disabled={pending}&gt;Save&lt;/button&gt;
+    &lt;/form&gt;
+  )
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/getting-started/mutating-data" target="_blank" rel="noopener">Mutating data</a><a href="https://nextjs.org/docs/app/guides/forms" target="_blank" rel="noopener">Forms</a></p><p><b>Example project</b><a href="https://github.com/vercel/next.js/tree/canary/examples/next-forms" target="_blank" rel="noopener">next-forms</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="3s">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="k">const</span> amend = createServerFn({ method: <span class="q">'POST'</span> })
+  .middleware([authMiddleware])
+  .validator(z.object({
+    id: z.string(),
+    qty: z.number().positive(),
+  }))
+  .handler(({ data }) =&gt;
+    db.orders.setQty(data.id, data.qty))</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">function</span> AmendForm({ id }: { id: string }) {
+  <span class="k">const</span> router = useRouter()
+  <span class="k">const</span> save = useMutation({
+    mutationFn: (qty: number) =&gt;
+      amend({ data: { id, qty } }),
+    onSuccess: () =&gt; router.invalidate(),
+  })
+  <span class="k">return</span> (
+    &lt;form onSubmit={(e) =&gt; {
+      e.preventDefault()
+      <span class="k">const</span> f = <span class="k">new</span> FormData(e.currentTarget)
+      save.mutate(Number(f.get(<span class="q">'qty'</span>)))
+    }}&gt;
+      &lt;input name=<span class="q">"qty"</span> /&gt;
+      {save.isError &amp;&amp; &lt;p role=<span class="q">"alert"</span>&gt;Not saved.&lt;/p&gt;}
+      &lt;button disabled={save.isPending}&gt;Save&lt;/button&gt;
+    &lt;/form&gt;
+  )
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/start/latest/docs/framework/react/guide/server-functions" target="_blank" rel="noopener">Server functions</a><a href="https://tanstack.com/router/latest/docs/guide/data-mutations" target="_blank" rel="noopener">Data mutations</a></p><p><b>Example project</b><a href="https://github.com/TanStack/router/tree/main/examples/react/start-trellaux" target="_blank" rel="noopener">start-trellaux</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="3w">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">const</span> actions = {
+  amend: action({
+    preserve: [<span class="q">'qty'</span>],
+    <span class="k">async</span> handler(
+      input: { qty: string }, { params }: ActionArgs
+    ) {
+      <span class="k">const</span> qty = Number(input.qty)
+      <span class="k">if</span> (!(qty &gt; 0)) {
+        <span class="k">const</span> issues = [
+          { path: [<span class="q">'qty'</span>], message: <span class="q">'Enter a quantity.'</span> },
+        ]
+        <span class="k">return</span> response({ issues }, { status: 422 })
+      }
+      <span class="k">await</span> db.orders.setQty(params.id, qty)
+    },
+  }),
+}</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">default</span> <span class="k">function</span> Order({ actions }: Route.Props) {
+  <span class="k">return</span> (
+    &lt;Form action={actions.amend}&gt;
+      {(result) =&gt; {
+        <span class="k">const</span> qty = result?.field(<span class="q">'qty'</span>)
+        <span class="k">return</span> &lt;&gt;
+          &lt;input name=<span class="q">"qty"</span> defaultValue={qty?.value} /&gt;
+          {qty?.error &amp;&amp; &lt;p role=<span class="q">"alert"</span>&gt;{qty.error}&lt;/p&gt;}
+          &lt;SaveButton /&gt;
+        &lt;/&gt;
+      }}
+    &lt;/Form&gt;
+  )
+}
+
+<span class="k">function</span> SaveButton() {
+  <span class="k">const</span> { pending } = useFormStatus()
+  <span class="k">return</span> &lt;button disabled={pending}&gt;Save&lt;/button&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/actions/" target="_blank" rel="noopener">Actions</a><a href="https://waypoint.reduxjs.org/docs/guides/forms-and-validation/" target="_blank" rel="noopener">Forms and validation</a></p><p><b>Example project</b><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples/forms" target="_blank" rel="noopener">forms</a></p></div></div></div></div><p class="dif"><b>What it means.</b> Waypoint has the most complete form story out of the box. Start asks for more wiring but fits optimistic, grid-style editing better than page forms.</p></section><section class="sec asp" id="caching"><h2>Caching is Next.js’s strength and its steepest learning curve</h2><p class="lead">Next.js caches on the server and shares results between users. Start caches in each user’s browser. Waypoint leaves caching to RTK Query.</p><p class="sc"><b>Scenario</b>Instrument reference data changes once a day and is read on every page. An amended order must show its new value at once.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>Cache a function, tag it, and choose how it goes stale. This needs cacheComponents enabled.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>Set a freshness window per route, or hand the job to TanStack Query.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>Register an RTK Query API. The loader fills the cache, and the browser reuses it.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="4n">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="k">import</span> { cacheLife, cacheTag, updateTag }
+  <span class="k">from</span> <span class="q">'next/cache'</span>
+
+<span class="k">export</span> <span class="k">async</span> <span class="k">function</span> getInstruments() {
+  <span class="q">'use cache'</span>
+  cacheLife(<span class="q">'hours'</span>)
+  cacheTag(<span class="q">'instruments'</span>)
+  <span class="k">return</span> db.instruments.all()
+}
+
+<span class="m">// In a Server Action, pick one:</span>
+updateTag(<span class="q">'orders'</span>)              <span class="m">// user sees it now</span>
+revalidateTag(<span class="q">'orders'</span>, <span class="q">'max'</span>)   <span class="m">// stale, then refresh</span>
+refresh()                        <span class="m">// refetch, keep caches</span></code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/getting-started/caching" target="_blank" rel="noopener">Caching</a><a href="https://nextjs.org/docs/app/guides/how-revalidation-works" target="_blank" rel="noopener">How revalidation works</a></p><p><b>Example project</b><a href="https://github.com/vercel/next.js/tree/canary/examples/cache-handler-redis" target="_blank" rel="noopener">cache-handler-redis</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="4s">Copy code</button></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">const</span> Route = createFileRoute(<span class="q">'/instruments'</span>)({
+  loader: () =&gt; getInstruments(),
+  staleTime: 60 * 60 * 1000, <span class="m">// fresh for an hour</span>
+})
+
+<span class="m">// Preload on hover, so the click feels instant</span>
+&lt;Link to=<span class="q">"/instruments"</span> preload=<span class="q">"intent"</span>&gt;
+  Instruments
+&lt;/Link&gt;</code></pre></div><div class="z zb"><small>Browser</small><pre tabindex="0"><code><span class="m">// After a change</span>
+<span class="k">await</span> router.invalidate()</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/router/latest/docs/guide/preloading" target="_blank" rel="noopener">Preloading</a><a href="https://tanstack.com/start/latest/docs/framework/react/guide/tanstack-query" target="_blank" rel="noopener">TanStack Query in Start</a></p><p><b>Example project</b><a href="https://github.com/TanStack/router/tree/main/examples/react/start-basic-react-query" target="_blank" rel="noopener">start-basic-react-query</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="4w">Copy code</button></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="m">// store.ts</span>
+<span class="k">export</span> <span class="k">default</span> defineStore({ apis: [refApi] })</code></pre></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// routes/instruments.tsx</span>
+<span class="k">export</span> <span class="k">async</span> <span class="k">function</span> loader({ store }: Route.LoaderArgs) {
+  <span class="k">await</span> store
+    .dispatch(refApi.endpoints.list.initiate(<span class="q">'fx'</span>))
+    .unwrap()
+  <span class="k">return</span> { desk: <span class="q">'fx'</span> }
+}</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">default</span> <span class="k">function</span> Instruments({ data }: Route.Props) {
+  <span class="m">// same argument, so no second request on mount</span>
+  <span class="k">const</span> { currentData } = refApi.useListQuery(data.desk)
+  <span class="k">return</span> &lt;InstrumentTable rows={currentData ?? []} /&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/rtk-query/" target="_blank" rel="noopener">RTK Query</a><a href="https://waypoint.reduxjs.org/docs/guides/revalidation/" target="_blank" rel="noopener">Revalidation</a></p><p><b>Example project</b><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples/rtk-query" target="_blank" rel="noopener">rtk-query</a></p></div></div></div></div><p class="dif"><b>What it means.</b> Shared server caching pays off for public data. Per-user, permissioned data gains far less from it, so do not choose Next.js for caching alone on an internal app.</p></section><section class="sec asp" id="streaming"><h2>Streaming keeps one slow query from holding the page</h2><p class="lead">All three can send the fast part first and fill in the rest. The trigger is nearly the same: start the slow work, and do not await it.</p><p class="sc"><b>Scenario</b>The order header loads in 20 ms. Its audit history takes 2 seconds.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>Wrap the slow component in Suspense.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>Return the promise from the loader and render it with Await.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>Return the promise, then leave it out of the selector so the page does not wait for it.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="5n">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">default</span> <span class="k">async</span> <span class="k">function</span> Page(
+  props: PageProps&lt;<span class="q">'/orders/[id]'</span>&gt;
+) {
+  <span class="k">const</span> { id } = <span class="k">await</span> props.params
+  <span class="k">const</span> order = <span class="k">await</span> getOrder(id)
+  <span class="k">return</span> &lt;&gt;
+    &lt;OrderHeader order={order} /&gt;
+    &lt;Suspense fallback={&lt;p&gt;Loading history…&lt;/p&gt;}&gt;
+      &lt;History id={id} /&gt;
+    &lt;/Suspense&gt;
+  &lt;/&gt;
+}
+
+<span class="k">async</span> <span class="k">function</span> History({ id }: { id: string }) {
+  <span class="k">const</span> items = <span class="k">await</span> getHistory(id) <span class="m">// slow</span>
+  <span class="k">return</span> &lt;HistoryList items={items} /&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/guides/streaming" target="_blank" rel="noopener">Streaming</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="5s">Copy code</button></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">const</span> Route = createFileRoute(<span class="q">'/orders/$id'</span>)({
+  loader: <span class="k">async</span> ({ params }) =&gt; {
+    <span class="k">const</span> history = getHistory({ data: params.id })
+    <span class="k">const</span> order = <span class="k">await</span> getOrder({ data: params.id })
+    <span class="k">return</span> { order, history }
+  },
+  component: OrderPage,
+})
+
+<span class="k">function</span> OrderPage() {
+  <span class="k">const</span> { order, history } = Route.useLoaderData()
+  <span class="k">return</span> &lt;&gt;
+    &lt;OrderHeader order={order} /&gt;
+    &lt;Await promise={history}
+      fallback={&lt;p&gt;Loading history…&lt;/p&gt;}&gt;
+      {(items) =&gt; &lt;HistoryList items={items} /&gt;}
+    &lt;/Await&gt;
+  &lt;/&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/router/latest/docs/guide/deferred-data-loading" target="_blank" rel="noopener">Deferred data loading</a></p><p><b>Example project</b><a href="https://github.com/TanStack/router/tree/main/examples/react/deferred-data" target="_blank" rel="noopener">deferred-data</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="5w">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> loader({ params }: Route.LoaderArgs) {
+  <span class="k">const</span> history = getHistory(params.id)
+  <span class="k">return</span> { order: <span class="k">await</span> getOrder(params.id), history }
+}</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">function</span> select(
+  _s: unknown, { loaderData }: Route.SelectArgs
+) {
+  <span class="k">return</span> { order: loaderData.order }
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">function</span> Order(
+  { data, loaderData }: Route.Props
+) {
+  <span class="k">return</span> &lt;&gt;
+    &lt;OrderHeader order={data.order} /&gt;
+    &lt;Suspense fallback={&lt;p&gt;Loading history…&lt;/p&gt;}&gt;
+      &lt;History items={loaderData.history} /&gt;
+    &lt;/Suspense&gt;
+  &lt;/&gt;
+}
+
+<span class="m">// call use() in the child, not in the parent</span>
+<span class="k">function</span> History({ items }: { items: Promise&lt;Item[]&gt; }) {
+  <span class="k">return</span> &lt;HistoryList items={use(items)} /&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/streaming/" target="_blank" rel="noopener">Streaming and Suspense</a></p><p><b>Example project</b><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples/streaming" target="_blank" rel="noopener">streaming</a></p></div></div></div></div><p class="dif"><b>What it means.</b> Waypoint has one trap: without a selector it resolves every top-level promise before showing the view, so the whole route falls back to Pending.</p></section><section class="sec asp" id="rsc"><h2>Server Components are a default, an option or a file name</h2><p class="lead">A Server Component renders only on the server and sends its output, not its code. That helps when rendering needs heavy libraries and the result barely moves.</p><p class="sc"><b>Scenario</b>Show a research note written in Markdown. The parser and highlighter are large, and readers never interact with the text.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>Every component is a Server Component until a file says "use client".</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>Experimental. A server function returns rendered UI, which your loader treats as data. It has to be enabled in the build config first.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>Name the file .server.tsx and point a route at it. No directive is needed.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="6n">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// app/research/[slug]/page.tsx</span>
+<span class="k">import</span> { marked } <span class="k">from</span> <span class="q">'marked'</span> <span class="m">// never shipped</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">async</span> <span class="k">function</span> Page(
+  props: PageProps&lt;<span class="q">'/research/[slug]'</span>&gt;
+) {
+  <span class="k">const</span> { slug } = <span class="k">await</span> props.params
+  <span class="k">const</span> note = <span class="k">await</span> getNote(slug)
+  <span class="k">return</span> &lt;&gt;
+    &lt;Prose html={<span class="k">await</span> marked(note.body)} /&gt;
+    &lt;ShareButton /&gt; {<span class="m">/* 'use client' file */</span>}
+  &lt;/&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/getting-started/server-and-client-components" target="_blank" rel="noopener">Server and Client Components</a><a href="https://nextjs.org/docs/app/guides/server-and-client-boundary" target="_blank" rel="noopener">The server and client boundary</a></p><p><b>Example project</b><a href="https://github.com/vercel/next.js/tree/canary/examples/mdx" target="_blank" rel="noopener">mdx</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="6s">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="k">import</span> { renderServerComponent }
+  <span class="k">from</span> <span class="q">'@tanstack/react-start/rsc'</span>
+
+<span class="k">const</span> getNote = createServerFn({ method: <span class="q">'GET'</span> })
+  .validator((slug: string) =&gt; slug)
+  .handler(<span class="k">async</span> ({ data: slug }) =&gt; {
+    <span class="k">const</span> note = <span class="k">await</span> loadNote(slug)
+    <span class="k">return</span> {
+      Note: <span class="k">await</span> renderServerComponent(
+        &lt;Prose body={note.body} /&gt;
+      ),
+    }
+  })</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">const</span> Route = createFileRoute(<span class="q">'/research/$slug'</span>)({
+  loader: ({ params }) =&gt; getNote({ data: params.slug }),
+  component: () =&gt; {
+    <span class="k">const</span> { Note } = Route.useLoaderData()
+    <span class="k">return</span> &lt;&gt;{Note}&lt;ShareButton /&gt;&lt;/&gt;
+  },
+})</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/start/latest/docs/framework/react/guide/server-components" target="_blank" rel="noopener">Server Components</a></p><p><b>Example project</b><a href="https://github.com/TanStack/router/tree/main/examples/react/start-rscs" target="_blank" rel="noopener">start-rscs</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="6w">Copy code</button></div><div class="z zc"><small>Config</small><pre tabindex="0"><code><span class="m">// routes.ts</span>
+route(<span class="q">'research/:slug'</span>, <span class="q">'./routes/note.server.tsx'</span>)</code></pre></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// routes/note.server.tsx</span>
+<span class="k">export</span> <span class="k">default</span> <span class="k">async</span> <span class="k">function</span> Note(
+  { params }: Route.Props
+) {
+  <span class="k">const</span> note = <span class="k">await</span> getNote(params.slug)
+  <span class="k">return</span> &lt;&gt;
+    &lt;Prose body={note.body} /&gt;
+    &lt;ShareButton /&gt; {<span class="m">/* ordinary .tsx file */</span>}
+  &lt;/&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/react-server-components/" target="_blank" rel="noopener">React Server Components</a></p><p><b>Example project</b><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples/rsc" target="_blank" rel="noopener">rsc</a></p></div></div></div></div><p class="dif"><b>What it means.</b> TanStack shipped support, then stopped using Server Components on its own site once its Markdown stack got small. For grids and dashboards, the benefit is usually minor.</p></section><section class="sec asp" id="state"><h2>Only Waypoint has an opinion about client state</h2><p class="lead">Next.js and Start let you bring any store. Waypoint creates a Redux store per request, hydrates it in the browser and keeps it across navigations.</p><p class="sc"><b>Scenario</b>Selected rows must survive moving between the blotter and an order, and the header shows how many are selected.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>Keep the store in a client provider placed in a shared layout. Create it per request, never as a server global.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>The same provider works, without a client directive. Put it in the root route.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>Add a slice. A selector can join it with loader data and rerun without a request.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="7n">Copy code</button></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="m">// app/desk-store.tsx</span>
+<span class="q">'use client'</span>
+<span class="k">const</span> Ctx = createContext&lt;StoreApi&lt;Desk&gt; | <span class="k">null</span>&gt;(<span class="k">null</span>)
+
+<span class="k">export</span> <span class="k">function</span> DeskProvider(
+  { children }: { children: ReactNode }
+) {
+  <span class="k">const</span> [store] = useState(() =&gt;
+    createStore&lt;Desk&gt;(() =&gt; ({ selected: [] })))
+  <span class="k">return</span> &lt;Ctx value={store}&gt;{children}&lt;/Ctx&gt;
+}
+
+<span class="k">export</span> <span class="k">function</span> useDesk&lt;T&gt;(pick: (s: Desk) =&gt; T) {
+  <span class="k">return</span> useStore(use(Ctx)!, pick)
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/guides/preserving-ui-state" target="_blank" rel="noopener">Preserving UI state</a></p><p><b>Example project</b><a href="https://github.com/vercel/next.js/tree/canary/examples/with-zustand" target="_blank" rel="noopener">with-zustand</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="7s">Copy code</button></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="m">// src/routes/__root.tsx</span>
+<span class="k">export</span> <span class="k">const</span> Route = createRootRoute({
+  component: () =&gt; (
+    &lt;DeskProvider&gt;
+      &lt;Header /&gt;
+      &lt;Outlet /&gt;
+    &lt;/DeskProvider&gt;
+  ),
+})
+
+<span class="k">function</span> Header() {
+  <span class="k">const</span> count = useDesk((s) =&gt; s.selected.length)
+  <span class="k">return</span> &lt;p&gt;{count} selected&lt;/p&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/router/latest/docs/guide/router-context" target="_blank" rel="noopener">Router context</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="7w">Copy code</button></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="m">// store.ts</span>
+<span class="k">export</span> <span class="k">default</span> defineStore({
+  reducer: { desk: deskSlice.reducer },
+})
+
+<span class="m">// routes/orders.tsx</span>
+<span class="k">export</span> <span class="k">function</span> select(
+  state: AppState, { loaderData }: Route.SelectArgs
+) {
+  <span class="k">return</span> {
+    rows: loaderData.rows,
+    selected: loaderData.rows.filter((r) =&gt;
+      state.desk.selected.includes(r.id)),
+  }
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">function</span> Orders({ data }: Route.Props) {
+  <span class="k">const</span> dispatch = useDispatch()
+  <span class="k">return</span> &lt;OrderTable
+    rows={data.rows}
+    onToggle={(id) =&gt; dispatch(toggle(id))} /&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/redux/" target="_blank" rel="noopener">Adding Redux</a></p><p><b>Example project</b><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples/storefront" target="_blank" rel="noopener">storefront</a></p></div></div></div></div><p class="dif"><b>What it means.</b> A Waypoint catch: a local edit protects its whole top-level slice from streamed or revalidated server updates until the next navigation. Keep UI preferences and server data in separate slices.</p></section><section class="sec asp" id="live"><h2>For live feeds, the framework should stay out of the way</h2><p class="lead">None of the three streams market data for you. They load the first snapshot, and your own socket code takes over in the browser.</p><p class="sc"><b>Scenario</b>A blotter opens with 5,000 orders, then takes hundreds of updates a second.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>A server page passes the snapshot to a client grid.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>Load on the server, skip rendering the grid there. No component boundary to manage.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>The loader gives the snapshot. Send ticks to the grid, not through the store.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="8n">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// app/blotter/page.tsx (server)</span>
+<span class="k">export</span> <span class="k">default</span> <span class="k">async</span> <span class="k">function</span> Page() {
+  <span class="k">return</span> &lt;Blotter initial={<span class="k">await</span> getSnapshot()} /&gt;
+}</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="m">// app/blotter/blotter.tsx</span>
+<span class="q">'use client'</span>
+<span class="k">export</span> <span class="k">function</span> Blotter({ initial }: { initial: Order[] }) {
+  <span class="k">const</span> grid = useRef&lt;AgGridReact&lt;Order&gt;&gt;(<span class="k">null</span>)
+  useEffect(() =&gt; feed.subscribe(<span class="q">'orders'</span>, (row) =&gt; {
+    grid.current?.api
+      ?.applyTransactionAsync({ update: [row] })
+  }), [])
+  <span class="k">return</span> &lt;AgGridReact ref={grid} rowData={initial}
+    getRowId={(p) =&gt; p.data.id} /&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/guides/client-side-data-fetching" target="_blank" rel="noopener">Client-side data fetching</a></p><p><b>Example project</b><a href="https://github.com/vercel/next.js/tree/canary/examples/with-mqtt-js" target="_blank" rel="noopener">with-mqtt-js</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="8s">Copy code</button></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">const</span> Route = createFileRoute(<span class="q">'/blotter'</span>)({
+  ssr: <span class="q">'data-only'</span>, <span class="m">// fetch on server, render in browser</span>
+  loader: () =&gt; getSnapshot(),
+  component: Blotter,
+})</code></pre></div><div class="z zb"><small>Browser</small><pre tabindex="0"><code><span class="k">function</span> Blotter() {
+  <span class="k">const</span> initial = Route.useLoaderData()
+  <span class="k">const</span> grid = useRef&lt;AgGridReact&lt;Order&gt;&gt;(<span class="k">null</span>)
+  useEffect(() =&gt; feed.subscribe(<span class="q">'orders'</span>, (row) =&gt; {
+    grid.current?.api
+      ?.applyTransactionAsync({ update: [row] })
+  }), [])
+  <span class="k">return</span> &lt;AgGridReact ref={grid} rowData={initial}
+    getRowId={(p) =&gt; p.data.id} /&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/start/latest/docs/framework/react/guide/selective-ssr" target="_blank" rel="noopener">Selective SSR</a><a href="https://tanstack.com/start/latest/docs/framework/react/guide/streaming-data-from-server-functions" target="_blank" rel="noopener">Streaming from server functions</a></p><p><b>Example project</b><a href="https://github.com/TanStack/router/tree/main/examples/react/start-streaming-data-from-server-functions" target="_blank" rel="noopener">start-streaming-data-from-server-functions</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="8w">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> loader() {
+  <span class="k">return</span> { initial: <span class="k">await</span> getSnapshot() }
+}</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">default</span> <span class="k">function</span> Blotter({ data }: Route.Props) {
+  <span class="k">const</span> grid = useRef&lt;AgGridReact&lt;Order&gt;&gt;(<span class="k">null</span>)
+  useEffect(() =&gt; feed.subscribe(<span class="q">'orders'</span>, (row) =&gt; {
+    grid.current?.api
+      ?.applyTransactionAsync({ update: [row] })
+  }), [])
+  <span class="k">return</span> &lt;AgGridReact ref={grid} rowData={data.initial}
+    getRowId={(p) =&gt; p.data.id} /&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/redux/" target="_blank" rel="noopener">Adding Redux</a></p><p><b>Example project</b><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples/activity-feed" target="_blank" rel="noopener">activity-feed</a></p></div></div></div></div><p class="dif"><b>What it means.</b> Close the gap between snapshot and subscription: subscribe first and buffer, or use a feed that delivers snapshot and updates together. If the feed does that, the server snapshot adds little and an SPA is simpler.</p></section><section class="sec asp" id="auth"><h2>A guarded page is not a guarded endpoint</h2><p class="lead">Every server function, action or component loader can be requested directly. The page check is for user experience; the check beside the data is the security.</p><p class="sc"><b>Scenario</b>Only signed-in users may open /orders, and a user may only read orders from their own desk.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>Use proxy.ts for a quick redirect at most. Do the real check in a data access layer.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>Redirect in beforeLoad, then attach middleware to every server function that needs a user.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>Layout middleware covers its routes and action posts. Managed component loaders need their own check.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="9n">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// lib/orders.ts</span>
+<span class="k">import</span> <span class="q">'server-only'</span>
+
+<span class="k">export</span> <span class="k">async</span> <span class="k">function</span> getOrder(id: string) {
+  <span class="k">const</span> session = <span class="k">await</span> verifySession() <span class="m">// or redirects</span>
+  <span class="k">const</span> order = <span class="k">await</span> db.orders.find(id)
+  <span class="k">if</span> (order?.deskId !== session.deskId) notFound()
+  <span class="k">return</span> order
+}
+
+<span class="m">// Server Actions must check too</span>
+<span class="k">export</span> <span class="k">async</span> <span class="k">function</span> amend(id: string, qty: number) {
+  <span class="q">'use server'</span>
+  <span class="k">await</span> getOrder(id) <span class="m">// throws unless allowed</span>
+  <span class="k">await</span> db.orders.setQty(id, qty)
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/guides/authentication" target="_blank" rel="noopener">Authentication</a><a href="https://nextjs.org/docs/app/guides/data-security" target="_blank" rel="noopener">Data security</a></p><p><b>Example project</b><a href="https://github.com/vercel/next.js/tree/canary/examples/with-iron-session-cache-components" target="_blank" rel="noopener">with-iron-session-cache-components</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="9s">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">const</span> authMiddleware = createMiddleware().server(
+  <span class="k">async</span> ({ next, request }) =&gt; {
+    <span class="k">const</span> session = <span class="k">await</span> auth.getSession({
+      headers: request.headers,
+    })
+    <span class="k">if</span> (!session) <span class="k">throw</span> <span class="k">new</span> Error(<span class="q">'Unauthorized'</span>)
+    <span class="k">return</span> next({ context: { session } })
+  },
+)
+
+<span class="k">const</span> getOrder = createServerFn({ method: <span class="q">'GET'</span> })
+  .middleware([authMiddleware])
+  .validator((id: string) =&gt; id)
+  .handler(<span class="k">async</span> ({ data: id, context }) =&gt; {
+    <span class="k">const</span> order = <span class="k">await</span> db.orders.find(id)
+    <span class="k">if</span> (order?.deskId !== context.session.deskId) {
+      <span class="k">throw</span> notFound()
+    }
+    <span class="k">return</span> order
+  })</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/start/latest/docs/framework/react/guide/authentication" target="_blank" rel="noopener">Authentication</a><a href="https://tanstack.com/start/latest/docs/framework/react/guide/middleware" target="_blank" rel="noopener">Middleware</a></p><p><b>Example project</b><a href="https://github.com/TanStack/router/tree/main/examples/react/start-basic-auth" target="_blank" rel="noopener">start-basic-auth</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="9w">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// routes/desk.tsx (layout)</span>
+<span class="k">export</span> <span class="k">const</span> middleware: Route.Middleware[] = [
+  <span class="k">async</span> ({ context }, next) =&gt; {
+    <span class="m">// check before next(): loaders start together</span>
+    <span class="k">if</span> (!context.get(viewer)) <span class="k">return</span> redirect(<span class="q">'/sign-in'</span>)
+    <span class="k">return</span> next()
+  },
+]
+
+<span class="m">// routes/order.tsx</span>
+<span class="k">export</span> <span class="k">async</span> <span class="k">function</span> loader(
+  { params, context }: Route.LoaderArgs
+) {
+  <span class="k">const</span> order = <span class="k">await</span> db.orders.find(params.id)
+  <span class="k">if</span> (order?.deskId !== context.get(viewer)?.deskId) {
+    <span class="k">return</span> response({ order: <span class="k">null</span> }, { status: 404 })
+  }
+  <span class="k">return</span> { order }
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/authentication/" target="_blank" rel="noopener">Authentication</a><a href="https://waypoint.reduxjs.org/docs/guides/server/" target="_blank" rel="noopener">Middleware</a></p><p><b>Example project</b><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples/middleware" target="_blank" rel="noopener">middleware</a></p></div></div></div></div><p class="dif"><b>What it means.</b> Start has the clearest composition: middleware adds a typed session to the handler. Waypoint covers the most by default. Next.js relies most on team discipline.</p></section><section class="sec asp" id="errors"><h2>Errors stay local if you give them a boundary</h2><p class="lead">All three separate “this does not exist” from “this broke”, and let one failing part of a page fail alone.</p><p class="sc"><b>Scenario</b>Order 999 does not exist, and should return HTTP 404. Separately, the pricing service is down.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>Special files in the route folder catch each case.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>Set the components on the route itself.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>Return a status with data for a 404. Export ErrorBoundary for failures, on a route or a managed component.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="10n">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// page.tsx</span>
+<span class="k">if</span> (!order) notFound() <span class="m">// renders not-found.tsx</span>
+
+<span class="m">// app/orders/[id]/not-found.tsx</span>
+<span class="k">export</span> <span class="k">default</span> <span class="k">function</span> NotFound() {
+  <span class="k">return</span> &lt;p&gt;No such order.&lt;/p&gt;
+}</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="m">// app/orders/[id]/error.tsx</span>
+<span class="q">'use client'</span>
+<span class="k">export</span> <span class="k">default</span> <span class="k">function</span> ErrorView(
+  { error }: { error: Error &amp; { digest?: string } }
+) {
+  <span class="k">return</span> &lt;p role=<span class="q">"alert"</span>&gt;
+    Could not load the order. Ref {error.digest}
+  &lt;/p&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/getting-started/error-handling" target="_blank" rel="noopener">Error handling</a><a href="https://nextjs.org/docs/app/api-reference/file-conventions/not-found" target="_blank" rel="noopener">not-found</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="10s">Copy code</button></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">const</span> Route = createFileRoute(<span class="q">'/orders/$id'</span>)({
+  loader: <span class="k">async</span> ({ params }) =&gt; {
+    <span class="k">const</span> order = <span class="k">await</span> getOrder({ data: params.id })
+    <span class="k">if</span> (!order) <span class="k">throw</span> notFound()
+    <span class="k">return</span> order
+  },
+  notFoundComponent: () =&gt; &lt;p&gt;No such order.&lt;/p&gt;,
+  errorComponent: () =&gt;
+    &lt;p role=<span class="q">"alert"</span>&gt;Could not load the order.&lt;/p&gt;,
+  component: OrderPage,
+})</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/start/latest/docs/framework/react/guide/error-boundaries" target="_blank" rel="noopener">Error boundaries</a><a href="https://tanstack.com/router/latest/docs/guide/not-found-errors" target="_blank" rel="noopener">Not found errors</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="10w">Copy code</button></div><div class="z zs"><small>Server</small><pre tabindex="0"><code><span class="m">// components/Price.tsx: fails without taking the page down</span>
+<span class="k">export</span> <span class="k">type</span> Inputs = { symbol: string }
+
+<span class="k">export</span> <span class="k">async</span> <span class="k">function</span> loader(
+  { props }: Component.LoaderArgs
+) {
+  <span class="k">return</span> { price: <span class="k">await</span> getPrice(props.symbol) }
+}</code></pre></div><div class="z zx"><small>Both</small><pre tabindex="0"><code><span class="k">export</span> <span class="k">function</span> Pending() {
+  <span class="k">return</span> &lt;span&gt;Loading price…&lt;/span&gt;
+}
+
+<span class="k">export</span> <span class="k">function</span> ErrorBoundary(
+  { retry }: Component.ErrorBoundaryProps
+) {
+  <span class="k">return</span> &lt;span role=<span class="q">"alert"</span>&gt;
+    No price.
+    {retry &amp;&amp; &lt;button onClick={retry}&gt;Try again&lt;/button&gt;}
+  &lt;/span&gt;
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">function</span> Price({ data }: Component.Props) {
+  <span class="k">return</span> &lt;strong&gt;{data.price}&lt;/strong&gt;
+}</code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/pending-and-errors/" target="_blank" rel="noopener">Pending states and error boundaries</a></p><p><b>Example project</b><a href="https://github.com/reduxjs/redux-waypoint/tree/main/examples/managed-components" target="_blank" rel="noopener">managed-components</a></p></div></div></div></div><p class="dif"><b>What it means.</b> Waypoint’s managed components are its most original idea: loader, pending view, error view and selector travel with the component, not with the page.</p></section><section class="sec asp" id="build"><h2>The bundler may decide this before the API does</h2><p class="lead">Build tooling matters most when you have micro frontends, a desktop shell or strict hosting rules.</p><p class="sc"><b>Scenario</b>Your platform team runs containers on Kubernetes and publishes UI modules through Module Federation.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>Next.js 17 removes webpack in early 2027. Next.js 16 stays supported through late 2028.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>Vite or Rsbuild. Can run as a server, or as an SPA from static files.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>Vite only, and it always needs a running server. Guides cover Node.js and Cloudflare Workers.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><button data-copy="11n">Copy code</button></div><div class="z zc"><small>Config</small><pre tabindex="0"><code><span class="m">// next.config.ts</span>
+<span class="k">const</span> nextConfig: NextConfig = {
+  output: <span class="q">'standalone'</span>, <span class="m">// small Node server for containers</span>
+}
+<span class="k">export</span> <span class="k">default</span> nextConfig
+
+<span class="m">// Alternative: static files only.</span>
+<span class="m">// Rules out Server Actions and Cache Components.</span>
+<span class="m">//   output: 'export'</span></code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/guides/self-hosting" target="_blank" rel="noopener">Self-hosting</a><a href="https://nextjs.org/docs/app/guides/static-exports" target="_blank" rel="noopener">Static exports</a><a href="https://nextjs.org/docs/app/guides/migrating/turbopack" target="_blank" rel="noopener">Turbopack migration</a></p><p><b>Example project</b><a href="https://github.com/vercel/next.js/tree/canary/examples/with-docker" target="_blank" rel="noopener">with-docker</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><button data-copy="11s">Copy code</button></div><div class="z zc"><small>Config</small><pre tabindex="0"><code><span class="m">// vite.config.ts</span>
+<span class="k">export</span> <span class="k">default</span> defineConfig({
+  plugins: [
+    tanstackStart({
+      spa: { enabled: <span class="k">true</span> }, <span class="m">// omit for full SSR</span>
+    }),
+    viteReact(),
+  ],
+})
+
+<span class="m">// Or decide per route:</span>
+<span class="m">//   ssr: true | 'data-only' | false</span></code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/start/latest/docs/framework/react/guide/hosting" target="_blank" rel="noopener">Hosting</a><a href="https://tanstack.com/start/latest/docs/framework/react/guide/spa-mode" target="_blank" rel="noopener">SPA mode</a></p><p><b>Example project</b><a href="https://github.com/TanStack/router/tree/main/examples/react/start-basic-rsbuild" target="_blank" rel="noopener">start-basic-rsbuild</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><button data-copy="11w">Copy code</button></div><div class="z zc"><small>Config</small><pre tabindex="0"><code><span class="m">// vite.config.ts</span>
+<span class="k">import</span> { waypoint } <span class="k">from</span> <span class="q">'@reduxjs/waypoint-vite'</span>
+
+<span class="k">export</span> <span class="k">default</span> defineConfig({
+  plugins: [waypoint()],
+})
+
+<span class="m">// package.json scripts</span>
+<span class="m">//   "dev":   "vite"</span>
+<span class="m">//   "build": "vite build"</span>
+<span class="m">//   "start": "waypoint-server"</span>
+<span class="m">// Ship the whole dist/ directory together.</span></code></pre></div><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/guides/deployment/" target="_blank" rel="noopener">Production builds</a><a href="https://waypoint.reduxjs.org/docs/guides/deploying-to-node/" target="_blank" rel="noopener">Deploying to Node.js</a></p></div></div></div></div><p class="dif"><b>What it means.</b> If you depend on webpack Module Federation, moving to Next.js means planning a second migration. Rsbuild is the likeliest smooth path with Start, but prove it with a real remote.</p></section><section class="sec asp" id="maturity"><h2>Maturity still separates them the most</h2><p class="lead">Features converge; support windows do not. This is the least exciting section and often the deciding one.</p><p class="sc"><b>Scenario</b>You must defend the choice to an architecture board and keep the app patched for three years.</p><div class="cmp"><div class="tabs" role="group" aria-label="Framework"><button class="opt fw n" data-fw="n" aria-pressed="false"><b>Next.js</b>The longest record and a written policy, along with the heaviest patch schedule.</button><button class="opt fw s" data-fw="s" aria-pressed="true"><b>TanStack Start</b>Stable since October, backed by years of TanStack Router and Query use.</button><button class="opt fw w" data-fw="w" aria-pressed="false"><b>Redux Waypoint</b>Days old in public, from an established organisation. Treat it as a preview.</button><button class="allb" data-all="">Show all three</button></div><div class="cods"><div class="pane n" data-p="n"><div class="pb"><span>Next.js</span><span style="min-height:44px"></span></div><dl><dt>Current</dt><dd>16.5, released 2 December 2026</dd><dt>Support</dt><dd>16.x is Active LTS, through late 2028</dd><dt>Next major</dt><dd>17, early 2027, Turbopack only</dd><dt>Security</dt><dd>Scheduled releases. December's notice listed 8 high-severity fixes</dd><dt>Ecosystem</dt><dd>Largest of the three</dd></dl><div class="lk"><p><b>Official docs</b><a href="https://nextjs.org/docs/app/guides/upgrading/version-16" target="_blank" rel="noopener">Upgrading to 16</a><a href="https://nextjs.org/support-policy" target="_blank" rel="noopener">Support policy</a></p></div></div><div class="pane s on" data-p="s"><div class="pb"><span>TanStack Start</span><span style="min-height:44px"></span></div><dl><dt>Current</dt><dd>1.x, declared stable 13 October 2026</dd><dt>Package</dt><dd>@tanstack/react-start 1.169 onwards</dd><dt>Security</dt><dd>CVE-2026-102989, a reflected XSS: use a version from 1.168.60 up</dd><dt>Experimental</dt><dd>Server Components</dd><dt>Also runs</dt><dd>Solid, not only React</dd></dl><div class="lk"><p><b>Official docs</b><a href="https://tanstack.com/start/latest/docs/framework/react/migrate-from-release-candidate" target="_blank" rel="noopener">Migrating from the release candidate</a><a href="https://tanstack.com/start/latest/docs/framework/react/start-vs-nextjs" target="_blank" rel="noopener">Start vs Next.js, by TanStack</a></p></div></div><div class="pane w" data-p="w"><div class="pb"><span>Redux Waypoint</span><span style="min-height:44px"></span></div><dl><dt>Current</dt><dd>0.9.0 announced 21 December 2026. Docs already show 0.10.0</dd><dt>Stated aim</dt><dd>Author calls it close to 1.0</dd><dt>Docs</dt><dd>Guides are good; API reference is marked incomplete</dd><dt>Known gap</dt><dd>Route and component typing (issue 124)</dd></dl><div class="lk"><p><b>Official docs</b><a href="https://waypoint.reduxjs.org/docs/getting-started/installation/" target="_blank" rel="noopener">Installation and versions</a><a href="https://waypoint.reduxjs.org/docs/api/" target="_blank" rel="noopener">API reference</a></p></div></div></div></div><p class="dif"><b>What it means.</b> Any framework that uses Server Components also inherits that protocol’s security history, including the critical December 2025 advisory. That applies to Next.js and to Waypoint, and to Start if you opt in.</p></section></div>
 
 <style>
 table{border-collapse:collapse;width:100%;margin-top:20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1.5px solid var(--line);line-height:1.45}
@@ -110,7 +645,7 @@ thead th{font:800 17px "Red Hat Display",sans-serif;background:var(--c,transpare
 ul{margin:10px 0 0;padding-left:20px}li{margin-bottom:8px;max-width:66ch}
 .warn{background:var(--navy);color:#fff;padding:clamp(22px,3vw,40px);border-radius:8px;margin-bottom:clamp(44px,5vw,76px)}
 </style>
-<section class="sec" id="matrix"><h2>Everything on one page</h2><table><thead><tr><th>Aspect</th><th class="n">Next.js</th><th class="s">TanStack Start</th><th class="w">Redux Waypoint</th></tr></thead><tbody id="mx"></tbody></table></section>
+<section class="sec" id="matrix"><h2>Everything on one page</h2><table><thead><tr><th>Aspect</th><th class="n">Next.js</th><th class="s">TanStack Start</th><th class="w">Redux Waypoint</th></tr></thead><tbody id="mx"><tr><td>Default model</td><td data-l="Next.js">Server Components</td><td data-l="TanStack Start">Client-style router, explicit server calls</td><td data-l="Redux Waypoint">Server loaders plus a Redux store</td></tr><tr><td>Status</td><td data-l="Next.js">16.x, Active LTS</td><td data-l="TanStack Start">1.x, stable since October 2026</td><td data-l="Redux Waypoint">0.x, first announced December 2026</td></tr><tr><td>Routes</td><td data-l="Next.js">Folders</td><td data-l="TanStack Start">Files, fully typed</td><td data-l="Redux Waypoint">Config file or files</td></tr><tr><td>Search params</td><td data-l="Next.js">Raw; validate yourself</td><td data-l="TanStack Start">Validated and typed per route</td><td data-l="Redux Waypoint">Parsed record; validate in the loader</td></tr><tr><td>Data loading</td><td data-l="Next.js">await in components</td><td data-l="TanStack Start">Loaders on server and browser</td><td data-l="Redux Waypoint">Loaders on server only</td></tr><tr><td>Mutations</td><td data-l="Next.js">Server Actions</td><td data-l="TanStack Start">createServerFn</td><td data-l="Redux Waypoint">Route actions and Form</td></tr><tr><td>After a save</td><td data-l="Next.js">You pick updateTag, revalidateTag, revalidatePath or refresh</td><td data-l="TanStack Start">You invalidate the router or query</td><td data-l="Redux Waypoint">Page reloads its data by default</td></tr><tr><td>Caching</td><td data-l="Next.js">Shared server cache, plus client cache</td><td data-l="TanStack Start">Browser cache with staleTime; TanStack Query</td><td data-l="Redux Waypoint">RTK Query; no loader cache documented</td></tr><tr><td>Preloading</td><td data-l="Next.js">Built in</td><td data-l="TanStack Start">Built in, for example on hover</td><td data-l="Redux Waypoint">None found in the docs or source</td></tr><tr><td>Streaming</td><td data-l="Next.js">Suspense</td><td data-l="TanStack Start">Await or Suspense</td><td data-l="Redux Waypoint">Promises, Pending and Suspense</td></tr><tr><td>Server Components</td><td data-l="Next.js">Core</td><td data-l="TanStack Start">Experimental, opt-in</td><td data-l="Redux Waypoint">Built in through .server.tsx</td></tr><tr><td>Client state</td><td data-l="Next.js">Bring your own</td><td data-l="TanStack Start">Bring your own</td><td data-l="Redux Waypoint">Redux, hydrated for you</td></tr><tr><td>SSR control</td><td data-l="Next.js">Static, dynamic or mixed</td><td data-l="TanStack Start">Per route: full, data-only or off</td><td data-l="Redux Waypoint">Always server rendered first</td></tr><tr><td>Static hosting</td><td data-l="Next.js">Static export, reduced features</td><td data-l="TanStack Start">SPA mode</td><td data-l="Redux Waypoint">Not supported</td></tr><tr><td>Bundler</td><td data-l="Next.js">Turbopack; webpack ends with 17</td><td data-l="TanStack Start">Vite or Rsbuild</td><td data-l="Redux Waypoint">Vite</td></tr><tr><td>UI library</td><td data-l="Next.js">React</td><td data-l="TanStack Start">React or Solid</td><td data-l="Redux Waypoint">React</td></tr></tbody></table></section>
 <section class="warn" id="before"><h2>Before you commit</h2><div class="cols">
 <div><h3>Spike these first</h3><ul>
 <li><strong>Micro frontends.</strong> Module Federation is the biggest open question for all three. Load one real remote, with SSR on and off, before choosing.</li>
@@ -133,7 +668,7 @@ ul{margin:10px 0 0;padding-left:20px}li{margin-bottom:8px;max-width:66ch}
 <li>Checked on 24 December 2026. I read the documentation and announcements; I did not run or benchmark the frameworks.</li>
 <li>Code is condensed from documented APIs, with some imports and app helpers such as <code>db</code> left out. The order desk is an invented example.</li>
 <li>Waypoint's API reference says it is incomplete, and its docs already show 0.10.0. Expect names to move.</li>
-<li>The code samples have not been compiled. Module Federation notes, ag-Grid calls and Zustand usage come from general knowledge and were not checked for this guide.</li></ul></div><div><ul id="src"></ul></div></section>
+<li>The code samples have not been compiled. Module Federation notes, ag-Grid calls and Zustand usage come from general knowledge and were not checked for this guide.</li></ul></div><div><ul id="src"><li><a href="https://waypoint.reduxjs.org/blog/introducing-redux-waypoint">Introducing Redux Waypoint</a></li><li><a href="https://waypoint.reduxjs.org/docs/guides/">Waypoint guides</a></li><li><a href="https://tanstack.com/blog/tanstack-start-1-0">TanStack Start 1.0 is stable</a></li><li><a href="https://github.com/tanstack/router/tree/main/docs">TanStack Router and Start docs</a></li><li><a href="https://nextjs.org/blog/next-16-5">Next.js 16.5</a></li><li><a href="https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack">Next.js webpack deprecation</a></li><li><a href="https://nextjs.org/support-policy">Next.js support policy</a></li><li><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026">Next.js December security notice</a></li><li><a href="https://github.com/vercel/next.js/tree/canary/docs">Next.js docs source</a></li></ul></div></section>
 
 </main></div>
 
