@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>React framework field guide</title>
+<meta name="description" content="Interactive comparison guide to three full-stack React frameworks: Next.js, TanStack Start and Redux Waypoint. Readers step through request flows, switch code samples between frameworks for thirteen topics such as data loading, caching, streaming and live feeds, and use a weighted chooser. Navy page with yellow, teal and coral framework colours. Also known as a framework comparison or decision guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--deep:#070d24;--lift:#16224d;--line:#33427a;--ink:#f3f5ff;--soft:#bcc6ea;--n:#f7e463;--s:#4fc1c6;--w:#ff8568}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(27px,3.6vw,40px)}h3{font-size:19px;line-height:1.25}
+p{margin:0;max-width:68ch}a{color:var(--s)}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button{font:500 15px/1.2 "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--lift)}button:focus-visible,a:focus-visible,pre:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.n{--c:var(--n)}.s{--c:var(--s)}.w{--c:var(--w)}
+button.fw[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#0b1433;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+code,pre{font-family:"Red Hat Mono",ui-monospace,monospace}code{font-size:.92em;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{padding-top:clamp(24px,4vw,48px)}.hero p{margin-top:14px;color:var(--soft);font-size:17px}
+.ctl{display:grid;gap:10px;margin:24px 0 0}
+.sim{margin-top:16px;background:var(--deep);border-radius:10px;padding:16px clamp(10px,2vw,26px) 20px}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font:700 15px/1.3 "Red Hat Display",sans-serif;padding-bottom:10px}
+#flow{position:relative;display:grid;gap:7px;background:linear-gradient(var(--line),var(--line)) 16.66% 0/2px 100% no-repeat,linear-gradient(var(--line),var(--line)) 50% 0/2px 100% no-repeat,linear-gradient(var(--line),var(--line)) 83.33% 0/2px 100% no-repeat}
+.st{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));opacity:.62;transition:opacity .25s}.st.on{opacity:1}
+.st div{padding:7px 10px;font-size:14px;line-height:1.35;text-align:center;border-radius:5px;background:var(--lift)}
+.st.at div{background:var(--c);color:#0b1433;font-weight:500}
+.st .ar{position:relative;background:var(--deep);border:1px solid var(--line);margin-inline:0;border-radius:0}
+.st.at .ar{background:var(--c)}
+.ar.r{clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%);padding-right:20px;background:#26356e!important}
+.ar.l{clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding-left:20px;background:#26356e!important}
+.st.at .ar{background:var(--c)!important}
+.say{margin-top:14px;min-height:3.2em}.say b{color:var(--c)}
+</style>
+<header class="band hero"><div class="in">
+<h1>Next.js, TanStack Start and Redux Waypoint, compared where the code runs</h1>
+<p>Most differences between these frameworks come from one choice: what happens in the browser and what happens on the server. Pick a moment and a framework, then step through it.</p>
+<div class="ctl"><div class="row" id="mo" role="group" aria-label="Moment"></div><div class="row" id="ff" role="group" aria-label="Framework"></div></div>
+<div class="sim"><div class="lanes"><span>Browser</span><span>App server</span><span>Database or feed</span></div><div id="flow"></div></div>
+<div class="row" style="margin-top:14px"><button id="prev">Previous step</button><button id="next">Next step</button><button id="play">Play</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+</div></header>
+
+<style>
+nav{background:var(--deep);z-index:5}nav .in{display:flex;gap:4px;padding:4px max(5vw,16px);max-width:none}
+nav a{color:var(--ink);text-decoration:none;padding:11px 11px;font-size:15px;border-radius:5px;white-space:nowrap}nav a:hover{background:var(--lift)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.pick{background:var(--n);color:#0b1433}.pick h2{max-width:22ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:26px}
+.pick .three>div{border-top:3px solid #0b1433;padding-top:12px}.pick h3{font-size:24px;margin-bottom:8px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav aria-label="Sections"><div class="in scroll" id="nav"></div></nav>
+<section class="band pick" id="verdict"><div class="in">
+<h2>Three frameworks, three defaults</h2>
+<div class="three">
+<div><h3>Next.js 16.5</h3><p>Components run on the server unless you opt out. Best for public, search-driven or content-heavy sites, and for teams that want the largest ecosystem and a formal support window.</p></div>
+<div><h3>TanStack Start 1.x</h3><p>A client-style router app that calls the server when you say so. Best for dashboards, trading screens and other apps where people stay on one page and change its state all day.</p></div>
+<div><h3>Redux Waypoint 0.x</h3><p>Server loaders feeding one Redux store. Best as a prototype for teams already on Redux Toolkit. Announced on 21 December 2026 and not yet at 1.0, so hold it back from production.</p></div>
+</div></div></section>
+
+<style>
+.cho{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:22px}
+@media(max-width:860px){.cho{grid-template-columns:minmax(0,1fr)}}
+.lab{font-weight:700;margin:0 0 8px}.lab+.row{margin-bottom:20px}
+.bar{margin-bottom:18px}.bar b{display:flex;justify-content:space-between;font:800 20px/1.3 "Red Hat Display",sans-serif}
+.bar i{display:block;height:20px;background:var(--lift);margin:5px 0;border-radius:3px;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--p);background:var(--c);transition:width .3s}
+.bar span{font-size:14.5px;color:var(--soft);display:block}
+</style>
+<section class="band" id="choose"><div class="in">
+<h2>Which one fits your app?</h2>
+<p style="margin-top:12px;color:var(--soft)">Start from a preset, then switch needs on or off. The weights are my judgement from the documented features, not a benchmark, so read the reasons rather than the score.</p>
+<div class="cho"><div><p class="lab">Presets</p><div class="row" id="pre"></div><p class="lab">What the app needs</p><div class="row" id="needs"></div></div><div id="score" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+.asp{border-top:1px solid var(--line)}.asp:nth-of-type(even){background:#0e1940}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px clamp(24px,4vw,60px)}
+.top h2{grid-column:1/-1}.sc{background:var(--lift);padding:14px 18px;border-radius:8px}.sc b{display:block;font-family:"Red Hat Display",sans-serif}
+@media(max-width:800px){.top{grid-template-columns:minmax(0,1fr)}}
+.tools{margin:22px 0 12px;justify-content:space-between}
+.panes{display:grid;gap:18px}.pane{display:none}.pane.on,.all .pane{display:block}
+@media(min-width:1080px){.all .panes{grid-template-columns:repeat(3,minmax(0,1fr))}.all pre{font-size:13px}}
+.pane h3{color:var(--c);margin-bottom:6px}.pane>p{margin-bottom:12px}
+.cw{position:relative}.cw button{position:absolute;right:8px;top:8px;background:var(--lift);font-size:13px;padding:6px 12px}
+pre{margin:0;background:var(--deep);border-radius:8px;border-top:4px solid var(--c);padding:60px 18px 18px;font-size:14px;line-height:1.6;tab-size:2}
+.k{color:#9db1ff}.q{color:#a6e3b8}.m{color:#93a0cf}
+.dif{margin-top:20px;font-size:17px;max-width:80ch}.dif b{color:var(--n)}
+</style>
+<main id="aspects"></main>
+
+<style>
+table{border-collapse:collapse;width:100%;margin-top:22px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);line-height:1.45}
+thead th{font:800 18px "Red Hat Display",sans-serif;color:var(--c,var(--ink));border-bottom:3px solid var(--c,var(--line))}
+td:first-child{font-weight:700;width:17%}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);border:0;padding:3px 0;width:auto}.stack td:first-child{display:block;width:auto;font-size:17px}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--soft)}}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px);margin-top:20px}@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+ul{margin:10px 0 0;padding-left:20px}li{margin-bottom:8px;max-width:66ch}
+.red{background:var(--w);color:#0b1433}.red code{font-weight:500}
+</style>
+<section class="band" id="matrix" style="background:var(--deep)"><div class="in"><h2>Everything on one page</h2><table class="stack"><thead><tr><th>Aspect</th><th class="n">Next.js</th><th class="s">TanStack Start</th><th class="w">Redux Waypoint</th></tr></thead><tbody id="mx"></tbody></table></div></section>
+
+<section class="band red" id="before"><div class="in"><h2>Before you commit</h2><div class="cols">
+<div><h3>Spike these first</h3><ul>
+<li><strong>Micro frontends.</strong> Module Federation is the biggest open question for all three. Load one real remote, with SSR on and off, before choosing.</li>
+<li><strong>Live grid under load.</strong> Replay a recorded feed at peak rate and measure dropped frames. The framework is not in that path, but its re-renders can be.</li>
+<li><strong>Your runtime.</strong> Waypoint asks for Node 24.20+ or 26+, React 19, Vite 8 and TypeScript 7. Start 1.x needs Vite 8.</li>
+<li><strong>Upgrade cadence.</strong> Next.js now runs scheduled security releases. Budget for them.</li></ul></div>
+<div><h3>Consider skipping SSR</h3><p style="margin-top:10px">For an internal app behind a login, a Vite SPA with TanStack Router gives you typed routes and URL state without running a render server. Start uses the same router, so you can add server features later.</p></div>
+</div></div></section>
+
+<footer class="band"><div class="in"><h2>Sources and limits</h2><div class="cols"><div><ul>
+<li>Checked on 24 December 2026. I read the documentation and announcements; I did not run or benchmark the frameworks.</li>
+<li>Code is condensed from documented APIs, with some imports and app helpers such as <code>db</code> left out. The order desk is an invented example.</li>
+<li>Waypoint's API reference says it is incomplete, and its docs already show 0.10.0. Expect names to move.</li>
+<li>Module Federation notes, ag-Grid calls and Zustand usage come from general knowledge and were not checked for this guide.</li></ul></div><div><ul id="src"></ul></div></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F={n:'Next.js',s:'TanStack Start',w:'Redux Waypoint'},K=Object.keys(F);
+let mem={};try{mem=JSON.parse(localStorage.getItem('rfg')||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('rfg',JSON.stringify(mem))}catch(e){}};
+let fw=F[mem.fw]?mem.fw:'s',all=!!mem.all;
+
+/* flow: [from lane, to lane, text]; same lane = work done there */
+const M={
+first:{t:'First visit',
+n:{f:[[0,1,'GET /orders/7'],[1,1,'Runs the Server Component'],[1,2,'Query order 7'],[2,1,'Row'],[1,0,'HTML plus server-rendered React output'],[0,0,'Hydrates client components only']],y:'The page component never ships to the browser. Only the parts marked "use client" do.'},
+s:{f:[[0,1,'GET /orders/7'],[1,1,'Runs the route loader, which calls the server function'],[1,2,'Query order 7'],[2,1,'Row'],[1,0,'HTML plus loader data'],[0,0,'Hydrates the whole route; the router takes over']],y:'The first load is server rendered, then the app behaves like a single-page app.'},
+w:{f:[[0,1,'GET /orders/7'],[1,1,'Creates a fresh Redux store, runs all matched loaders in parallel'],[1,2,'Query order 7'],[2,1,'Row'],[1,0,'HTML plus a snapshot of the store'],[0,0,'Hydrates; the store now lives in the browser']],y:'The store snapshot is sent to the browser, so never put secrets in it.'}},
+click:{t:'Click a link',
+n:{f:[[0,0,'Shows any prefetched part of the route'],[0,1,'Requests the route payload'],[1,1,'Renders Server Components'],[1,2,'Query, unless cached'],[2,1,'Row'],[1,0,'Rendered React output'],[0,0,'Swaps the page; shared layouts stay mounted']],y:'Prefetching and caching decide how instant this feels.'},
+s:{f:[[0,0,'Runs the loader in the browser'],[0,0,'Data still fresh in the router cache? Stop here'],[0,1,'Calls the server function'],[1,2,'Query order 7'],[2,1,'Row'],[1,0,'Serialized data'],[0,0,'Renders the route']],y:'Set staleTime and a revisit can finish with no server request at all. Without it, the router refreshes the data.'},
+w:{f:[[0,1,'Requests the destination'],[1,1,'Runs middleware and every matched loader, parent layouts included'],[1,2,'Query order 7'],[2,1,'Row'],[1,0,'Loader data and server output'],[0,0,'Updates the page; the Redux store persists']],y:'Loaders never run in the browser. The docs describe fresh loader data on each navigation and no loader cache.'}},
+save:{t:'Save a change',
+n:{f:[[0,1,'POST to a Server Action'],[1,2,'Write'],[2,1,'Done'],[1,1,'updateTag expires the cached read and re-renders the route'],[1,0,'Result and updated UI in one response'],[0,0,'Shows the new state']],y:'You decide which cached reads expire. Forget the tag and the user can see stale data.'},
+s:{f:[[0,1,'POST to a server function'],[1,2,'Write'],[2,1,'Done'],[1,0,'Result'],[0,0,'You call router.invalidate() or invalidate a query'],[0,1,'Active loaders fetch again'],[1,0,'Fresh data']],y:'Explicit, and an extra round trip. It pairs well with optimistic updates in TanStack Query.'},
+w:{f:[[0,1,'POST to a route action'],[1,2,'Write'],[2,1,'Done'],[1,0,'Result'],[0,1,'Waypoint asks for fresh data by itself'],[1,1,'Reruns page and layout loaders'],[1,0,'Fresh data for the page and visible managed components']],y:'Correct by default, with more reloading than you may need. Set revalidate: false to opt out.'}},
+tick:{t:'Live price tick',
+n:{f:[[2,0,'WebSocket message'],[0,0,'A "use client" component receives it'],[0,0,'Batches the row into the grid']],y:'The framework is not in this path. The grid must sit in a client component.'},
+s:{f:[[2,0,'WebSocket message'],[0,0,'Any component receives it'],[0,0,'Batches the row into the grid']],y:'The framework is not in this path. No special boundary is needed.'},
+w:{f:[[2,0,'WebSocket message'],[0,0,'A client view receives it'],[0,0,'Batches the row into the grid, not into Redux on every tick']],y:'The framework is not in this path. Local edits to a slice also hold back server updates to it, so keep ticks out of loader-fed slices.'}}};
+let mo='click',at=0,timer=0;
+const btn=(id,t,on,c='',d='')=>`<button ${d}="${id}" class="${c}" aria-pressed="${on}">${t}</button>`;
+function flow(){
+ $('mo').innerHTML=Object.keys(M).map(k=>btn(k,M[k].t,k===mo,'','data-mo')).join('');
+ $('ff').innerHTML=K.map(k=>btn(k,F[k],k===fw,'fw '+k,'data-fw')).join('');
+ const x=M[mo][fw],pos=[1,3,5];
+ $('flow').className=fw;
+ $('flow').innerHTML=x.f.map(([a,b,t],i)=>{const same=a===b,l=Math.min(a,b),r=Math.max(a,b);
+  const col=same?`${pos[a]}/span 2`:`${pos[l]+1}/${pos[r]+1}`;
+  return `<div class="st ${i<=at?'on':''} ${i===at?'at':''}"><div class="${same?'':'ar '+(b>a?'r':'l')}" style="grid-column:${col}">${esc(t)}</div></div>`}).join('');
+ $('say').className='say '+fw;$('say').innerHTML=`<b>${F[fw]}.</b> ${esc(x.y)}`;
+ $('prev').disabled=at===0;$('next').disabled=at===x.f.length-1;$('play').textContent=timer?'Pause':'Play';
+}
+const stop=()=>{clearInterval(timer);timer=0};
+$('prev').onclick=()=>{stop();at=Math.max(0,at-1);flow()};
+$('next').onclick=()=>{stop();at=Math.min(M[mo][fw].f.length-1,at+1);flow()};
+$('play').onclick=()=>{if(timer){stop();flow();return}if(at>=M[mo][fw].f.length-1)at=0;timer=setInterval(()=>{if(at>=M[mo][fw].f.length-1)stop();else at++;flow()},1100);flow()};
+
+/* chooser: weights n,s,w */
+const N=[
+['live','Live data in a dense grid',1,3,1,'Interactive screens are the default'],
+['url','Filters and views in the URL',1,3,1,'Validated, typed search params'],
+['seo','Public pages and search traffic',3,2,1,'Server Components and caching suit public pages'],
+['content','Mostly content, little interaction',3,1,2,'Server-only components keep JavaScript small'],
+['redux','Large existing Redux Toolkit codebase',1,1,3,'Redux is hydrated from the server for you'],
+['tq','Already using TanStack Query',1,3,0,'Same ecosystem as the router'],
+['static','Must run from static hosting',2,3,-3,'SPA mode, or a static export'],
+['prod','Production release within months',3,3,-3,'Stable release with committed APIs'],
+['nojs','Forms must work without JavaScript',3,1,3,'Progressively enhanced forms'],
+['vite','Standardised on Vite',-1,3,2,'Builds with Vite']];
+const P={'Trading blotter':['live','url','tq','prod'],'Public content site':['seo','content','prod'],'Existing Redux app':['redux','vite','nojs'],'Internal admin tool':['url','static','prod','vite']};
+let on=new Set(Array.isArray(mem.on)?mem.on:P['Trading blotter']);
+function choose(){
+ $('pre').innerHTML=Object.keys(P).map(k=>btn(k,k,P[k].length===on.size&&P[k].every(x=>on.has(x)),'','data-pre')).join('');
+ $('needs').innerHTML=N.map(x=>btn(x[0],x[1],on.has(x[0]),'','data-need')).join('');
+ const sel=N.filter(x=>on.has(x[0])),mx=sel.length*3||1;
+ const r=K.map((k,i)=>({k,v:sel.reduce((a,x)=>a+x[2+i],0),up:sel.filter(x=>x[2+i]===3).map(x=>x[5]),no:sel.filter(x=>x[2+i]<0).map(x=>x[1].toLowerCase())})).sort((a,b)=>b.v-a.v);
+ $('score').innerHTML=sel.length?r.map(x=>`<div class="bar ${x.k}"><b><span style="all:unset">${F[x.k]}</span><span style="all:unset">${Math.max(0,x.v)} of ${mx}</span></b><i style="--p:${Math.max(0,x.v/mx*100)}%"></i>${x.up.length?`<span>For: ${x.up.join('; ')}.</span>`:''}${x.no.length?`<span>Against: ${x.no.join('; ')}.</span>`:''}</div>`).join(''):'<p>Switch on at least one need to see a comparison.</p>';
+}
+
+const A=[
+{id:'routing',nav:'Routing',h:'Routing decides how much TypeScript can check',p:'All three support nested layouts and files as routes. They differ in how a route is declared, and in how much the compiler knows about links and parameters.',sc:'You rename /orders/$id to /orders/$orderId. Which links and param reads break at compile time rather than in production?',
+n:['Folders define routes. Links are plain strings until you switch on typedRoutes; PageProps types the params.',String.raw`// app/orders/[orderId]/page.tsx
+export default async function Page(
+  props: PageProps<'/orders/[orderId]'>
+) {
+  const { orderId } = await props.params
+  return <OrderView id={orderId} />
+}
+
+// next.config.ts: check <Link href> too
+const nextConfig = { typedRoutes: true }`],
+s:['The route tree is generated and typed end to end. A wrong path or missing param is a compile error.',String.raw`// src/routes/orders/$orderId.tsx
+export const Route = createFileRoute('/orders/$orderId')({
+  component: OrderPage,
+})
+
+function OrderPage() {
+  const { orderId } = Route.useParams()
+  return <OrderView id={orderId} />
+}
+
+// anywhere in the app
+<Link to="/orders/$orderId" params={{ orderId: '7' }}>
+  Order 7
+</Link>`],
+w:['Routes live in a routes.ts config, or in files if you leave the config out. Param names are checked against the path template.',String.raw`// routes.ts
+import { defineRoutes, index, layout, route }
+  from '@reduxjs/waypoint'
+
+export const routes = defineRoutes([
+  index('./routes/home.tsx'),
+  layout('./routes/desk.tsx', [
+    route('orders', './routes/orders.tsx'),
+    route('orders/:orderId', './routes/order.tsx'),
+  ]),
+])
+
+// anywhere in the app
+<Link to="/orders/:orderId" params={{ orderId: '7' }}>
+  Order 7
+</Link>`],
+d:'Start gives the strongest guarantees. Waypoint is the only one offering an explicit route config as the main style, which some large teams prefer to folder conventions.'},
+{id:'url',nav:'URL state',h:'Filters in the URL are where Start pulls ahead',p:'Dense screens need shareable state: desk, status, sort and page. The question is who parses, validates and types the query string.',sc:'A trader copies /orders?desk=fx&page=2 to a colleague. Later, someone edits the link by hand to page=abc. The screen should fall back to page 1.',
+n:['Search params arrive as raw strings. You validate them yourself or add a library.',String.raw`// app/orders/page.tsx
+const Search = z.object({
+  desk: z.string().default('all').catch('all'),
+  page: z.coerce.number().default(1).catch(1),
+})
+
+export default async function Page(
+  props: PageProps<'/orders'>
+) {
+  const { desk, page } = Search.parse(
+    await props.searchParams
+  )
+  const rows = await listOrders(desk, page)
+  return <OrderTable rows={rows} />
+}`],
+s:['Validation is part of the route, and every link and hook sees the resulting type.',String.raw`export const Route = createFileRoute('/orders')({
+  validateSearch: z.object({
+    desk: z.string().default('all').catch('all'),
+    page: z.number().default(1).catch(1),
+  }),
+  loaderDeps: ({ search }) => search,
+  loader: ({ deps }) => listOrders({ data: deps }),
+  component: Orders,
+})
+
+// typed updater: page is a number here
+<Link
+  from="/orders"
+  search={(prev) => ({ ...prev, page: prev.page + 1 })}
+>
+  Next page
+</Link>`],
+w:['search is a parsed record: a string, or an array when a key repeats. Checking it is up to your loader.',String.raw`export async function loader({ search }: Route.LoaderArgs) {
+  const desk =
+    typeof search.desk === 'string' ? search.desk : 'all'
+  const n = Number(search.page)
+  const page = Number.isSafeInteger(n) && n > 0 ? n : 1
+
+  return { rows: await listOrders(desk, page), desk, page }
+}
+
+<Link to="/orders" search={{ desk: 'fx', page: '2' }}>
+  FX desk
+</Link>`],
+d:'If the URL is your main state container, this alone can justify Start.'},
+{id:'loading',nav:'Data loading',h:'The same loader name means different things',p:'Next.js fetches inside components. Start and Waypoint both export a loader, but Start may run it in the browser and Waypoint never does.',sc:'An order page needs one row from a private database. The connection string must never reach the browser.',
+n:['Await the data in the component. There is no loader to wire up.',String.raw`// app/orders/[id]/page.tsx  (server only)
+export default async function Page(
+  props: PageProps<'/orders/[id]'>
+) {
+  const { id } = await props.params
+  const order = await db.orders.find(id)
+  if (!order) notFound()
+  return <h1>{order.symbol}</h1>
+}`],
+s:['Loaders are isomorphic. Put private work in a server function and call that from the loader.',String.raw`const getOrder = createServerFn({ method: 'GET' })
+  .validator((id: string) => id)
+  .handler(({ data: id }) => db.orders.find(id))
+
+export const Route = createFileRoute('/orders/$id')({
+  // runs on the server AND in the browser
+  loader: ({ params }) => getOrder({ data: params.id }),
+  component: OrderPage,
+})
+
+function OrderPage() {
+  const order = Route.useLoaderData()
+  return <h1>{order.symbol}</h1>
+}`],
+w:['The Vite plugin strips loaders from the browser bundle, so querying directly is safe.',String.raw`// routes/order.tsx
+export async function loader({ params }: Route.LoaderArgs) {
+  const order = await db.orders.find(params.id)
+  if (!order) {
+    return response({ order: null }, { status: 404 })
+  }
+  return { order }
+}
+
+export default function Order({ data }: Route.Props) {
+  if (!data.order) return <p>No such order.</p>
+  return <h1>{data.order.symbol}</h1>
+}`],
+d:'The common Start mistake is a database call or secret placed directly in a loader. It works on first load, then breaks or leaks on navigation.'},
+{id:'mutations',nav:'Mutations',h:'Forms show how much the framework does for you',p:'Each has a typed way to run code on the server after a user action. They differ in validation, pending state and whether the form works before JavaScript loads.',sc:'Amend an order quantity. Reject zero, keep what the user typed, and disable the button while saving.',
+n:['Server Actions plug into React’s own form hooks.',String.raw`// app/orders/actions.ts
+'use server'
+export async function amend(
+  id: string, _prev: unknown, form: FormData
+) {
+  await verifySession()
+  const qty = Number(form.get('qty'))
+  if (!(qty > 0)) {
+    return { error: 'Enter a quantity.',
+             qty: String(form.get('qty')) }
+  }
+  await db.orders.setQty(id, qty)
+  updateTag('orders')
+  return { error: null, qty: String(qty) }
+}
+
+// amend-form.tsx
+'use client'
+export function AmendForm({ id }: { id: string }) {
+  const [state, action, pending] =
+    useActionState(amend.bind(null, id), null)
+  return (
+    <form action={action}>
+      <input name="qty" defaultValue={state?.qty} />
+      {state?.error && <p role="alert">{state.error}</p>}
+      <button disabled={pending}>Save</button>
+    </form>
+  )
+}`],
+s:['A server function is a typed remote call. Pending and error state come from you, or from TanStack Query.',String.raw`const amend = createServerFn({ method: 'POST' })
+  .middleware([authMiddleware])
+  .validator(z.object({
+    id: z.string(),
+    qty: z.number().positive(),
+  }))
+  .handler(({ data }) =>
+    db.orders.setQty(data.id, data.qty))
+
+function AmendForm({ id }: { id: string }) {
+  const router = useRouter()
+  const save = useMutation({
+    mutationFn: (qty: number) =>
+      amend({ data: { id, qty } }),
+    onSuccess: () => router.invalidate(),
+  })
+  return (
+    <form onSubmit={(e) => {
+      e.preventDefault()
+      const f = new FormData(e.currentTarget)
+      save.mutate(Number(f.get('qty')))
+    }}>
+      <input name="qty" />
+      {save.isError && <p role="alert">Not saved.</p>}
+      <button disabled={save.isPending}>Save</button>
+    </form>
+  )
+}`],
+w:['Actions sit beside the loader. Form handles issues and preserved fields, and works without JavaScript. The guide I read shows no pending flag for Form, so the button is not disabled here.',String.raw`export const actions = {
+  amend: action({
+    preserve: ['qty'],
+    async handler(
+      input: { qty: string }, { params }: ActionArgs
+    ) {
+      const qty = Number(input.qty)
+      if (!(qty > 0)) {
+        const issues = [
+          { path: ['qty'], message: 'Enter a quantity.' },
+        ]
+        return response({ issues }, { status: 422 })
+      }
+      await db.orders.setQty(params.id, qty)
+    },
+  }),
+}
+
+export default function Order({ actions }: Route.Props) {
+  return (
+    <Form action={actions.amend}>
+      {(result) => {
+        const qty = result?.field('qty')
+        return <>
+          <input name="qty" defaultValue={qty?.value} />
+          {qty?.error && <p role="alert">{qty.error}</p>}
+          <button>Save</button>
+        </>
+      }}
+    </Form>
+  )
+}`],
+d:'Waypoint has the most complete form story out of the box. Start asks for more wiring but fits optimistic, grid-style editing better than page forms.'},
+{id:'caching',nav:'Caching',h:'Caching is Next.js’s strength and its steepest learning curve',p:'Next.js caches on the server and shares results between users. Start caches in each user’s browser. Waypoint leaves caching to RTK Query.',sc:'Instrument reference data changes once a day and is read on every page. An amended order must show its new value at once.',
+n:['Cache a function, tag it, and choose how it goes stale. This needs cacheComponents enabled.',String.raw`import { cacheLife, cacheTag, updateTag }
+  from 'next/cache'
+
+export async function getInstruments() {
+  'use cache'
+  cacheLife('hours')
+  cacheTag('instruments')
+  return db.instruments.all()
+}
+
+// In a Server Action, pick one:
+updateTag('orders')              // user sees it now
+revalidateTag('orders', 'max')   // stale, then refresh
+refresh()                        // refetch, keep caches`],
+s:['Set a freshness window per route, or hand the job to TanStack Query.',String.raw`export const Route = createFileRoute('/instruments')({
+  loader: () => getInstruments(),
+  staleTime: 60 * 60 * 1000, // fresh for an hour
+})
+
+// Preload on hover, so the click feels instant
+<Link to="/instruments" preload="intent">
+  Instruments
+</Link>
+
+// After a change
+await router.invalidate()`],
+w:['Register an RTK Query API. The loader fills the cache, and the browser reuses it.',String.raw`// store.ts exports this factory
+const createStore = defineStore({ apis: [refApi] })
+
+// routes/instruments.tsx
+export async function loader({ store }: Route.LoaderArgs) {
+  await store
+    .dispatch(refApi.endpoints.list.initiate('fx'))
+    .unwrap()
+  return { desk: 'fx' }
+}
+
+export default function Instruments({ data }: Route.Props) {
+  // same argument, so no second request on mount
+  const { currentData } = refApi.useListQuery(data.desk)
+  return <InstrumentTable rows={currentData ?? []} />
+}`],
+d:'Shared server caching pays off for public data. Per-user, permissioned data gains far less from it, so do not choose Next.js for caching alone on an internal app.'},
+{id:'streaming',nav:'Streaming',h:'Streaming keeps one slow query from holding the page',p:'All three can send the fast part first and fill in the rest. The trigger is nearly the same: start the slow work, and do not await it.',sc:'The order header loads in 20 ms. Its audit history takes 2 seconds.',
+n:['Wrap the slow component in Suspense.',String.raw`export default async function Page(
+  props: PageProps<'/orders/[id]'>
+) {
+  const { id } = await props.params
+  const order = await getOrder(id)
+  return <>
+    <OrderHeader order={order} />
+    <Suspense fallback={<p>Loading history…</p>}>
+      <History id={id} />
+    </Suspense>
+  </>
+}
+
+async function History({ id }: { id: string }) {
+  const items = await getHistory(id) // slow
+  return <HistoryList items={items} />
+}`],
+s:['Return the promise from the loader and render it with Await.',String.raw`export const Route = createFileRoute('/orders/$id')({
+  loader: async ({ params }) => {
+    const history = getHistory({ data: params.id })
+    const order = await getOrder({ data: params.id })
+    return { order, history }
+  },
+  component: OrderPage,
+})
+
+function OrderPage() {
+  const { order, history } = Route.useLoaderData()
+  return <>
+    <OrderHeader order={order} />
+    <Await promise={history}
+      fallback={<p>Loading history…</p>}>
+      {(items) => <HistoryList items={items} />}
+    </Await>
+  </>
+}`],
+w:['Return the promise, then leave it out of the selector so the page does not wait for it.',String.raw`export async function loader({ params }: Route.LoaderArgs) {
+  const history = getHistory(params.id)
+  return { order: await getOrder(params.id), history }
+}
+
+export function select(
+  _s: unknown, { loaderData }: Route.SelectArgs
+) {
+  return { order: loaderData.order }
+}
+
+export default function Order(
+  { data, loaderData }: Route.Props
+) {
+  return <>
+    <OrderHeader order={data.order} />
+    <Suspense fallback={<p>Loading history…</p>}>
+      <History items={loaderData.history} />
+    </Suspense>
+  </>
+}
+
+// call use() in the child, not in the parent
+function History({ items }: { items: Promise<Item[]> }) {
+  return <HistoryList items={use(items)} />
+}`],
+d:'Waypoint has one trap: without a selector it resolves every top-level promise before showing the view, so the whole route falls back to Pending.'},
+{id:'rsc',nav:'Server Components',h:'Server Components are a default, an option or a file name',p:'A Server Component renders only on the server and sends its output, not its code. That helps when rendering needs heavy libraries and the result barely moves.',sc:'Show a research note written in Markdown. The parser and highlighter are large, and readers never interact with the text.',
+n:['Every component is a Server Component until a file says "use client".',String.raw`// app/research/[slug]/page.tsx
+import { marked } from 'marked' // never shipped
+
+export default async function Page(
+  props: PageProps<'/research/[slug]'>
+) {
+  const { slug } = await props.params
+  const note = await getNote(slug)
+  return <>
+    <Prose html={await marked(note.body)} />
+    <ShareButton /> {/* 'use client' file */}
+  </>
+}`],
+s:['Experimental. A server function returns rendered UI, which your loader treats as data. It has to be enabled in the build config first.',String.raw`import { renderServerComponent }
+  from '@tanstack/react-start/rsc'
+
+const getNote = createServerFn({ method: 'GET' })
+  .validator((slug: string) => slug)
+  .handler(async ({ data: slug }) => {
+    const note = await loadNote(slug)
+    return {
+      Note: await renderServerComponent(
+        <Prose body={note.body} />
+      ),
+    }
+  })
+
+export const Route = createFileRoute('/research/$slug')({
+  loader: ({ params }) => getNote({ data: params.slug }),
+  component: () => {
+    const { Note } = Route.useLoaderData()
+    return <>{Note}<ShareButton /></>
+  },
+})`],
+w:['Name the file .server.tsx and point a route at it. No directive is needed.',String.raw`// routes.ts
+route('research/:slug', './routes/note.server.tsx')
+
+// routes/note.server.tsx
+export default async function Note(
+  { params }: Route.Props
+) {
+  const note = await getNote(params.slug)
+  return <>
+    <Prose body={note.body} />
+    <ShareButton /> {/* ordinary .tsx file */}
+  </>
+}`],
+d:'TanStack shipped support, then stopped using Server Components on its own site once its Markdown stack got small. For grids and dashboards, the benefit is usually minor.'},
+{id:'state',nav:'Client state',h:'Only Waypoint has an opinion about client state',p:'Next.js and Start let you bring any store. Waypoint creates a Redux store per request, hydrates it in the browser and keeps it across navigations.',sc:'Selected rows must survive moving between the blotter and an order, and the header shows how many are selected.',
+n:['Keep the store in a client provider placed in a shared layout. Create it per request, never as a server global.',String.raw`// app/desk-store.tsx
+'use client'
+const Ctx = createContext<StoreApi<Desk> | null>(null)
+
+export function DeskProvider(
+  { children }: { children: ReactNode }
+) {
+  const [store] = useState(() =>
+    createStore<Desk>(() => ({ selected: [] })))
+  return <Ctx value={store}>{children}</Ctx>
+}
+
+export function useDesk<T>(pick: (s: Desk) => T) {
+  return useStore(use(Ctx)!, pick)
+}`],
+s:['The same provider works, without a client directive. Put it in the root route.',String.raw`// src/routes/__root.tsx
+export const Route = createRootRoute({
+  component: () => (
+    <DeskProvider>
+      <Header />
+      <Outlet />
+    </DeskProvider>
+  ),
+})
+
+function Header() {
+  const count = useDesk((s) => s.selected.length)
+  return <p>{count} selected</p>
+}`],
+w:['Add a slice. A selector can join it with loader data and rerun without a request.',String.raw`// store.ts exports this factory
+const createStore = defineStore({
+  reducer: { desk: deskSlice.reducer },
+})
+
+// routes/orders.tsx
+export function select(
+  state: AppState, { loaderData }: Route.SelectArgs
+) {
+  return {
+    rows: loaderData.rows,
+    selected: loaderData.rows.filter((r) =>
+      state.desk.selected.includes(r.id)),
+  }
+}
+
+export default function Orders({ data }: Route.Props) {
+  const dispatch = useDispatch()
+  return <OrderTable
+    rows={data.rows}
+    onToggle={(id) => dispatch(toggle(id))} />
+}`],
+d:'A Waypoint catch: a local edit protects its whole top-level slice from streamed or revalidated server updates until the next navigation. Keep UI preferences and server data in separate slices.'},
+{id:'live',nav:'Live feeds',h:'For live feeds, the framework should stay out of the way',p:'None of the three streams market data for you. They load the first snapshot, and your own socket code takes over in the browser.',sc:'A blotter opens with 5,000 orders, then takes hundreds of updates a second.',
+n:['A server page passes the snapshot to a client grid.',String.raw`// app/blotter/page.tsx (server)
+export default async function Page() {
+  return <Blotter initial={await getSnapshot()} />
+}
+
+// app/blotter/blotter.tsx
+'use client'
+export function Blotter({ initial }: { initial: Order[] }) {
+  const grid = useRef<AgGridReact<Order>>(null)
+  useEffect(() => feed.subscribe('orders', (row) => {
+    grid.current?.api
+      ?.applyTransactionAsync({ update: [row] })
+  }), [])
+  return <AgGridReact ref={grid} rowData={initial}
+    getRowId={(p) => p.data.id} />
+}`],
+s:['Load on the server, skip rendering the grid there. No component boundary to manage.',String.raw`export const Route = createFileRoute('/blotter')({
+  ssr: 'data-only', // fetch on server, render in browser
+  loader: () => getSnapshot(),
+  component: Blotter,
+})
+
+function Blotter() {
+  const initial = Route.useLoaderData()
+  const grid = useRef<AgGridReact<Order>>(null)
+  useEffect(() => feed.subscribe('orders', (row) => {
+    grid.current?.api
+      ?.applyTransactionAsync({ update: [row] })
+  }), [])
+  return <AgGridReact ref={grid} rowData={initial}
+    getRowId={(p) => p.data.id} />
+}`],
+w:['The loader gives the snapshot. Send ticks to the grid, not through the store.',String.raw`export async function loader() {
+  return { initial: await getSnapshot() }
+}
+
+export default function Blotter({ data }: Route.Props) {
+  const grid = useRef<AgGridReact<Order>>(null)
+  useEffect(() => feed.subscribe('orders', (row) => {
+    grid.current?.api
+      ?.applyTransactionAsync({ update: [row] })
+  }), [])
+  return <AgGridReact ref={grid} rowData={data.initial}
+    getRowId={(p) => p.data.id} />
+}`],
+d:'Close the gap between snapshot and subscription: subscribe first and buffer, or use a feed that delivers snapshot and updates together. If the feed does that, the server snapshot adds little and an SPA is simpler.'},
+{id:'auth',nav:'Auth',h:'A guarded page is not a guarded endpoint',p:'Every server function, action or component loader can be requested directly. The page check is for user experience; the check beside the data is the security.',sc:'Only signed-in users may open /orders, and a user may only read orders from their own desk.',
+n:['Use proxy.ts for a quick redirect at most. Do the real check in a data access layer.',String.raw`// lib/orders.ts
+import 'server-only'
+
+export async function getOrder(id: string) {
+  const session = await verifySession() // or redirects
+  const order = await db.orders.find(id)
+  if (order?.deskId !== session.deskId) notFound()
+  return order
+}
+
+// Server Actions must check too
+export async function amend(id: string, qty: number) {
+  'use server'
+  await getOrder(id) // throws unless allowed
+  await db.orders.setQty(id, qty)
+}`],
+s:['Redirect in beforeLoad, then attach middleware to every server function that needs a user.',String.raw`export const authMiddleware = createMiddleware().server(
+  async ({ next, request }) => {
+    const session = await auth.getSession({
+      headers: request.headers,
+    })
+    if (!session) throw new Error('Unauthorized')
+    return next({ context: { session } })
+  },
+)
+
+const getOrder = createServerFn({ method: 'GET' })
+  .middleware([authMiddleware])
+  .validator((id: string) => id)
+  .handler(async ({ data: id, context }) => {
+    const order = await db.orders.find(id)
+    if (order?.deskId !== context.session.deskId) {
+      throw notFound()
+    }
+    return order
+  })`],
+w:['Layout middleware covers its routes and action posts. Managed component loaders need their own check.',String.raw`// routes/desk.tsx (layout)
+export const middleware: Route.Middleware[] = [
+  async ({ context }, next) => {
+    // check before next(): loaders start together
+    if (!context.get(viewer)) return redirect('/sign-in')
+    return next()
+  },
+]
+
+// routes/order.tsx
+export async function loader(
+  { params, context }: Route.LoaderArgs
+) {
+  const order = await db.orders.find(params.id)
+  if (order?.deskId !== context.get(viewer)?.deskId) {
+    return response({ order: null }, { status: 404 })
+  }
+  return { order }
+}`],
+d:'Start has the clearest composition: middleware adds a typed session to the handler. Waypoint covers the most by default. Next.js relies most on team discipline.'},
+{id:'errors',nav:'Errors',h:'Errors stay local if you give them a boundary',p:'All three separate “this does not exist” from “this broke”, and let one failing part of a page fail alone.',sc:'Order 999 does not exist, and should return HTTP 404. Separately, the pricing service is down.',
+n:['Special files in the route folder catch each case.',String.raw`// page.tsx
+if (!order) notFound() // renders not-found.tsx
+
+// app/orders/[id]/not-found.tsx
+export default function NotFound() {
+  return <p>No such order.</p>
+}
+
+// app/orders/[id]/error.tsx
+'use client'
+export default function ErrorView(
+  { error }: { error: Error & { digest?: string } }
+) {
+  return <p role="alert">
+    Could not load the order. Ref {error.digest}
+  </p>
+}`],
+s:['Set the components on the route itself.',String.raw`export const Route = createFileRoute('/orders/$id')({
+  loader: async ({ params }) => {
+    const order = await getOrder({ data: params.id })
+    if (!order) throw notFound()
+    return order
+  },
+  notFoundComponent: () => <p>No such order.</p>,
+  errorComponent: () =>
+    <p role="alert">Could not load the order.</p>,
+  component: OrderPage,
+})`],
+w:['Return a status with data for a 404. Export ErrorBoundary for failures, on a route or a managed component.',String.raw`// components/Price.tsx: fails without taking the page down
+export type Inputs = { symbol: string }
+
+export async function loader(
+  { props }: Component.LoaderArgs
+) {
+  return { price: await getPrice(props.symbol) }
+}
+
+export function Pending() {
+  return <span>Loading price…</span>
+}
+
+export function ErrorBoundary(
+  { retry }: Component.ErrorBoundaryProps
+) {
+  return <span role="alert">
+    No price.
+    {retry && <button onClick={retry}>Try again</button>}
+  </span>
+}
+
+export default function Price({ data }: Component.Props) {
+  return <strong>{data.price}</strong>
+}`],
+d:'Waypoint’s managed components are its most original idea: loader, pending view, error view and selector travel with the component, not with the page.'},
+{id:'build',nav:'Build and deploy',h:'The bundler may decide this before the API does',p:'Build tooling matters most when you have micro frontends, a desktop shell or strict hosting rules.',sc:'Your platform team runs containers on Kubernetes and publishes UI modules through Module Federation.',
+n:['Next.js 17 removes webpack in early 2027. Next.js 16 stays supported through late 2028.',String.raw`// next.config.ts
+const nextConfig: NextConfig = {
+  output: 'standalone', // small Node server for containers
+}
+export default nextConfig
+
+// Alternative: static files only.
+// Rules out Server Actions and Cache Components.
+//   output: 'export'`],
+s:['Vite or Rsbuild. Can run as a server, or as an SPA from static files.',String.raw`// vite.config.ts
+export default defineConfig({
+  plugins: [
+    tanstackStart({
+      spa: { enabled: true }, // omit for full SSR
+    }),
+    viteReact(),
+  ],
+})
+
+// Or decide per route:
+//   ssr: true | 'data-only' | false`],
+w:['Vite only, and it always needs a running server. Guides cover Node.js and Cloudflare Workers.',String.raw`// vite.config.ts
+import { waypoint } from '@reduxjs/waypoint-vite'
+
+export default defineConfig({
+  plugins: [waypoint()],
+})
+
+// package.json scripts
+//   "dev":   "vite"
+//   "build": "vite build"
+//   "start": "waypoint-server"
+// Ship the whole dist/ directory together.`],
+d:'If you depend on webpack Module Federation, moving to Next.js means planning a second migration. Rsbuild is the likeliest smooth path with Start, but prove it with a real remote.'},
+{id:'maturity',nav:'Maturity',h:'Maturity still separates them the most',p:'Features converge; support windows do not. This is the least exciting section and often the deciding one.',sc:'You must defend the choice to an architecture board and keep the app patched for three years.',
+n:['The longest record and a written policy, along with the heaviest patch schedule.',String.raw`Current       16.5, released 2 December 2026
+Support       16.x is Active LTS, through late 2028
+Next major    17, early 2027, Turbopack only
+Security      Scheduled releases. December's notice
+              listed 8 high-severity fixes
+Ecosystem     Largest of the three`],
+s:['Stable since October, backed by years of TanStack Router and Query use.',String.raw`Current       1.x, declared stable 13 October 2026
+Package       @tanstack/react-start 1.169 onwards
+Security      CVE-2026-102989, a reflected XSS:
+              use a version from 1.168.60 up
+Experimental  Server Components
+Also runs     Solid, not only React`],
+w:['Days old in public, from an established organisation. Treat it as a preview.',String.raw`Current       0.9.0 announced 21 December 2026
+              Docs already show 0.10.0
+Stated aim    Author calls it close to 1.0
+Docs          Guides are good; API reference is
+              marked incomplete
+Known gap     Route and component typing (issue 124)`],
+d:'Any framework that uses Server Components also inherits that protocol’s security history, including the critical December 2025 advisory. That applies to Next.js and to Waypoint, and to Start if you opt in.'}
+];
+const KW=/^(import|from|export|default|async|await|function|const|let|return|if|throw|new|type|typeof|null|true|false)$/;
+const hi=c=>{let o='',i=0;for(const m of c.matchAll(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('[^'\n]*'|"[^"\n]*")|([A-Za-z_$][\w$]*)/g)){o+=esc(c.slice(i,m.index));const t=esc(m[0]);o+=m[1]?`<span class="m">${t}</span>`:m[2]?`<span class="q">${t}</span>`:KW.test(m[0])?`<span class="k">${t}</span>`:t;i=m.index+m[0].length}return o+esc(c.slice(i))};
+$('aspects').innerHTML=A.map((a,i)=>`<section class="band asp" id="${a.id}"><div class="in"><div class="top"><h2>${a.h}</h2><p>${esc(a.p)}</p><p class="sc"><b>Scenario</b>${esc(a.sc)}</p></div><div class="row tools"><div class="row" role="group" aria-label="Framework">${K.map(k=>btn(k,F[k],false,'fw '+k,'data-fw')).join('')}</div><button data-all aria-pressed="false">Show all three</button></div><div class="panes">${K.map(k=>`<div class="pane ${k}" data-p="${k}"><h3>${F[k]}</h3><p>${esc(a[k][0])}</p><div class="cw"><pre tabindex="0"><code>${a.id==='maturity'?esc(a[k][1]):hi(a[k][1])}</code></pre><button data-copy="${i}${k}">Copy</button></div></div>`).join('')}</div><p class="dif"><b>What it means.</b> ${esc(a.d)}</p></div></section>`).join('');
+$('nav').innerHTML=[['verdict','Summary'],['choose','Chooser'],...A.map(a=>[a.id,a.nav]),['matrix','Full table'],['before','Before you commit']].map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
+function sync(){
+ document.body.classList.toggle('all',all);
+ document.querySelectorAll('#aspects [data-fw]').forEach(b=>b.setAttribute('aria-pressed',!all&&b.dataset.fw===fw));
+ document.querySelectorAll('[data-all]').forEach(b=>b.setAttribute('aria-pressed',all));
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.p===fw));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.mo){stop();mo=d.mo;at=0;flow();document.querySelector(`[data-mo="${mo}"]`).focus()}
+ else if(d.fw){const top=b.getBoundingClientRect().top,hero=!!b.closest('#ff');fw=d.fw;if(!hero)all=false;stop();at=0;flow();sync();mem.fw=fw;mem.all=all;save();if(hero)document.querySelector(`#ff [data-fw="${fw}"]`).focus();else scrollBy({top:b.getBoundingClientRect().top-top,behavior:'instant'})}
+ else if('all' in d){const top=b.getBoundingClientRect().top;all=!all;sync();mem.all=all;save();scrollBy({top:b.getBoundingClientRect().top-top,behavior:'instant'})}
+ else if(d.pre){on=new Set(P[d.pre]);mem.on=[...on];save();choose();document.querySelector(`[data-pre="${d.pre}"]`).focus()}
+ else if(d.need){on.has(d.need)?on.delete(d.need):on.add(d.need);mem.on=[...on];save();choose();document.querySelector(`[data-need="${d.need}"]`).focus()}
+ else if(d.copy){const k=d.copy.slice(-1),c=A[+d.copy.slice(0,-1)][k][1];const say=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy',1500)};try{navigator.clipboard.writeText(c).then(()=>say('Copied'),()=>say('Select and copy'))}catch(x){say('Select and copy')}}
+});
+const X=[
+['Default model','Server Components','Client-style router, explicit server calls','Server loaders plus a Redux store'],
+['Status','16.x, Active LTS','1.x, stable since October 2026','0.x, first announced December 2026'],
+['Routes','Folders','Files, fully typed','Config file or files'],
+['Search params','Raw; validate yourself','Validated and typed per route','Parsed record; validate in the loader'],
+['Data loading','await in components','Loaders on server and browser','Loaders on server only'],
+['Mutations','Server Actions','createServerFn','Route actions and Form'],
+['After a save','You pick updateTag, revalidateTag, revalidatePath or refresh','You invalidate the router or query','Page reloads its data by default'],
+['Caching','Shared server cache, plus client cache','Browser cache with staleTime; TanStack Query','RTK Query; no loader cache documented'],
+['Preloading','Built in','Built in, for example on hover','Not covered in the pages I read'],
+['Streaming','Suspense','Await or Suspense','Promises, Pending and Suspense'],
+['Server Components','Core','Experimental, opt-in','Built in through .server.tsx'],
+['Client state','Bring your own','Bring your own','Redux, hydrated for you'],
+['SSR control','Static, dynamic or mixed','Per route: full, data-only or off','Always server rendered first'],
+['Static hosting','Static export, reduced features','SPA mode','Not supported'],
+['Bundler','Turbopack; webpack ends with 17','Vite or Rsbuild','Vite'],
+['UI library','React','React or Solid','React']];
+$('mx').innerHTML=X.map(r=>`<tr>${r.map((c,i)=>`<td${i?` data-l="${F[K[i-1]]}"`:''}>${esc(c)}</td>`).join('')}</tr>`).join('');
+$('src').innerHTML=[['Introducing Redux Waypoint','https://waypoint.reduxjs.org/blog/introducing-redux-waypoint'],['Waypoint guides','https://waypoint.reduxjs.org/docs/guides/'],['TanStack Start 1.0 is stable','https://tanstack.com/blog/tanstack-start-1-0'],['TanStack Router and Start docs','https://github.com/tanstack/router/tree/main/docs'],['Next.js 16.5','https://nextjs.org/blog/next-16-5'],['Next.js webpack deprecation','https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack'],['Next.js support policy','https://nextjs.org/support-policy'],['Next.js December security notice','https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026'],['Next.js docs source','https://github.com/vercel/next.js/tree/canary/docs']].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+flow();choose();sync();
+if(location.hash){const t=$(location.hash.slice(1));if(t)t.scrollIntoView()}
+}
+</script></body></html>
