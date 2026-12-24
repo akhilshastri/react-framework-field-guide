@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>React framework field guide</title>
-<meta name="description" content="Interactive comparison guide to three full-stack React frameworks: Next.js, TanStack Start and Redux Waypoint. Readers step through request flows, switch code samples between frameworks for thirteen topics such as data loading, caching, streaming and live feeds, and use a weighted chooser. Navy page with yellow, teal and coral framework colours. Also known as a framework comparison or decision guide.">
+<meta name="description" content="Interactive comparison guide to three full-stack React frameworks: Next.js, TanStack Start and Redux Waypoint. Readers step through request flows, switch code samples between frameworks for thirteen topics such as data loading, caching, streaming and live feeds, and use a weighted chooser. A six-step guided tour explains the controls. Navy page with yellow, teal and coral framework colours. Also known as a framework comparison or decision guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap">
 <style>
@@ -42,9 +42,10 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 <header class="band hero"><div class="in">
 <h1>Next.js, TanStack Start and Redux Waypoint, compared where the code runs</h1>
 <p>Most differences between these frameworks come from one choice: what happens in the browser and what happens on the server. Pick a moment and a framework, then step through it.</p>
+<div class="row" style="margin-top:16px"><button id="tour">Show me how to use this page</button></div>
 <div class="ctl"><div class="row" id="mo" role="group" aria-label="Moment"></div><div class="row" id="ff" role="group" aria-label="Framework"></div></div>
 <div class="sim"><div class="lanes"><span>Browser</span><span>App server</span><span>Database or feed</span></div><div id="flow"></div></div>
-<div class="row" style="margin-top:14px"><button id="prev">Previous step</button><button id="next">Next step</button><button id="play">Play</button></div>
+<div class="row" id="stp" style="margin-top:14px"><button id="prev">Previous step</button><button id="next">Next step</button><button id="play">Play</button></div>
 <p class="say" id="say" aria-live="polite"></p>
 </div></header>
 
@@ -121,6 +122,18 @@ ul{margin:10px 0 0;padding-left:20px}li{margin-bottom:8px;max-width:66ch}
 <li>Code is condensed from documented APIs, with some imports and app helpers such as <code>db</code> left out. The order desk is an invented example.</li>
 <li>Waypoint's API reference says it is incomplete, and its docs already show 0.10.0. Expect names to move.</li>
 <li>Module Federation notes, ag-Grid calls and Zustand usage come from general knowledge and were not checked for this guide.</li></ul></div><div><ul id="src"></ul></div></div></div></footer>
+
+<style>
+#tour{background:var(--n);border-color:var(--n);color:#0b1433;font-weight:700}
+.lit{position:relative;z-index:20;border-radius:6px;outline:3px solid var(--n);outline-offset:8px;box-shadow:0 0 0 8px var(--bg),0 0 0 200vmax rgba(3,6,18,.72);background:var(--bg)}
+nav.lit{outline-offset:-3px;box-shadow:0 0 0 200vmax rgba(3,6,18,.72);background:var(--deep)}
+@media(min-width:900px){nav.lit{position:sticky}}
+#tip{position:fixed;z-index:30;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(480px,calc(100vw - 32px));background:var(--ink);color:#0b1433;border-radius:10px;padding:18px 20px;box-shadow:0 10px 40px #000a}
+#tip[hidden]{display:none}#tip h3{margin-bottom:6px}#tip p{font-size:15.5px;line-height:1.5}#tip .row{margin-top:14px}
+#tip button{border-color:#8d97bd;color:#0b1433}#tip button:hover{background:#dce1f5}#tip button:focus-visible{outline-color:#3b4fd8}
+#tip #tn,#tip #tn:hover{background:#0b1433;color:#fff;border-color:#0b1433}#tip small{font-size:14px;margin-left:auto}
+</style>
+<div id="tip" role="dialog" aria-labelledby="th" aria-describedby="tp" hidden><h3 id="th" tabindex="-1"></h3><p id="tp"></p><div class="row"><button id="tn">Next</button><button id="tb">Back</button><button id="tx">Close</button><small id="tc"></small></div></div>
 
 <script>
 {
@@ -868,6 +881,24 @@ const X=[
 ['UI library','React','React or Solid','React']];
 $('mx').innerHTML=X.map(r=>`<tr>${r.map((c,i)=>`<td${i?` data-l="${F[K[i-1]]}"`:''}>${esc(c)}</td>`).join('')}</tr>`).join('');
 $('src').innerHTML=[['Introducing Redux Waypoint','https://waypoint.reduxjs.org/blog/introducing-redux-waypoint'],['Waypoint guides','https://waypoint.reduxjs.org/docs/guides/'],['TanStack Start 1.0 is stable','https://tanstack.com/blog/tanstack-start-1-0'],['TanStack Router and Start docs','https://github.com/tanstack/router/tree/main/docs'],['Next.js 16.5','https://nextjs.org/blog/next-16-5'],['Next.js webpack deprecation','https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack'],['Next.js support policy','https://nextjs.org/support-policy'],['Next.js December security notice','https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026'],['Next.js docs source','https://github.com/vercel/next.js/tree/canary/docs']].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+const T=[
+['.ctl','Pick a moment and a framework','The first group sets what the user is doing, such as clicking a link. The second group sets the framework. The diagram below changes to match.'],
+['#stp','Step through the diagram','Next step moves one action at a time, and Play runs through them all. The bright bar is the current step; arrows show data moving between browser, server and database.'],
+['#nav','Jump to a topic','Each link goes to one section. Swipe or scroll this bar sideways to reach the later topics.'],
+['#pre','Find your best fit','Choose a preset close to your app, then switch individual needs on or off below it. The bars and reasons update as you go.'],
+['#routing .tools','Compare the code','Every topic has these buttons. Pick one framework, or choose Show all three to see them together. Your choice carries over to the other topics, and each sample has a Copy button.'],
+['#matrix h2','See it all at once','This table sums up every aspect in one place. The section after it lists what to test before you commit.']];
+let ti=-1;const lit=()=>document.querySelector('.lit')?.classList.remove('lit');
+function tour(i){
+ lit();ti=i;const x=T[i],q=x[0]==='#nav'?document.querySelector('nav'):document.querySelector(x[0]);
+ q.classList.add('lit');q.scrollIntoView({block:'center'});
+ $('tip').hidden=false;$('th').textContent=x[1];$('tp').textContent=x[2];$('tc').textContent=`${i+1} of ${T.length}`;
+ $('tb').disabled=i===0;$('tn').textContent=i===T.length-1?'Finish':'Next';$('th').focus({preventScroll:true});
+}
+function endTour(top){lit();ti=-1;$('tip').hidden=true;$('tour').focus({preventScroll:true});if(top)scrollTo({top:0})}
+$('tour').onclick=()=>tour(0);$('tb').onclick=()=>tour(ti-1);$('tx').onclick=()=>endTour(false);
+$('tn').onclick=()=>ti===T.length-1?endTour(true):tour(ti+1);
+addEventListener('keydown',e=>{if(ti<0)return;if(e.key==='Escape')endTour(false);else if(e.key==='ArrowRight'&&ti<T.length-1)tour(ti+1);else if(e.key==='ArrowLeft'&&ti>0)tour(ti-1)});
 flow();choose();sync();
 if(location.hash){const t=$(location.hash.slice(1));if(t)t.scrollIntoView()}
 }
