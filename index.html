@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Next.js vs TanStack Start vs Redux Waypoint: 2026 comparison</title>
 <meta name="description" content="Interactive comparison of Next.js, TanStack Start and Redux Waypoint: routing, data loading, caching, Server Components and more, with code for each.">
+<script>try{const t=localStorage.getItem('rfg-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1433" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://akhilshastri.github.io/react-framework-field-guide/">
 <meta name="author" content="Akhil Shastri">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -28,6 +30,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lab{font-weight:700;font-size:15px;margin-bottom:7px}
 code,pre{font-family:"Red Hat Mono",ui-monospace,monospace}code{font-size:.92em;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.th{display:flex;width:max-content;border:1.5px solid var(--line);border-radius:6px}.th button{border:0;border-radius:4px;font-size:14px;padding:6px 12px}.tt{margin:0 0 14px auto}.tr{flex:none;margin:12px 4px 4px}.tr button{padding:6px 10px}
 </style></head><body>
 
 <style>
@@ -45,7 +48,7 @@ code,pre{font-family:"Red Hat Mono",ui-monospace,monospace}code{font-size:.92em;
 .under{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px;align-items:center;padding-block:16px 34px}.say{min-height:3.2em;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:760px){.under{grid-template-columns:minmax(0,1fr)}.st div{font-size:13px;padding:7px 6px}.st .ar.r{padding-right:16px}.st .ar.l{padding-left:16px}}
 </style>
-<header><div class="hero gut">
+<header><div class="hero gut"><div class="th tt" role="group" aria-label="Colour theme"><button data-th="system">System</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div>
 <div class="top"><h1>Next.js, TanStack Start and Redux Waypoint, compared by where the code runs</h1></div>
 <p>Most differences come from one choice: what happens in the browser and what happens on the server. Pick a moment and a framework, then step through it.</p>
 <div class="row" style="margin-top:14px"><button id="tour">Show me how to use this page</button></div>
@@ -67,10 +70,10 @@ code,pre{font-family:"Red Hat Mono",ui-monospace,monospace}code{font-size:.92em;
 
 <style>
 .shell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,3.4vw,56px);padding-top:clamp(30px,4vw,56px)}
-#rail{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;padding:4px}
+#side{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);display:flex;flex-direction:column}#rail{overflow-y:auto;padding:4px}
 #rail a{display:block;padding:6px 12px;font-size:15px;line-height:1.35;color:var(--soft);text-decoration:none;border-radius:5px}#rail a:hover{color:var(--ink);background:var(--tint)}#rail a[aria-current]{background:var(--ink);color:var(--bg);font-weight:700}
 #jump{display:none}
-@media(max-width:1020px){html{scroll-padding-top:84px}.shell{display:block;padding-top:0}#rail{display:none}#jump{display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line);margin-inline:calc(-1*max(16px,3vw));padding:9px max(16px,3vw)}#jump label{font-weight:700;flex:none}#jump select{flex:1;font-size:16px}}
+@media(max-width:1020px){html{scroll-padding-top:84px}.shell{display:block;padding-top:0}#side{display:none}#jump{display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line);margin-inline:calc(-1*max(16px,3vw));padding:9px max(16px,3vw)}#jump label{font-weight:700;flex:none}#jump select{flex:1;font-size:16px}}
 .sec{padding-bottom:clamp(44px,5vw,76px)}@media(max-width:1020px){.sec{padding-top:26px}}
 .lead{margin-top:10px;color:var(--soft)}
 .cho{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:22px}@media(max-width:800px){.cho{grid-template-columns:minmax(0,1fr)}}
@@ -85,7 +88,7 @@ code,pre{font-family:"Red Hat Mono",ui-monospace,monospace}code{font-size:.92em;
 .zs{background:var(--server);color:#fff;--k:#b4c8ff;--q:#f7e463;--m:#c3cff8}.zx{background:var(--both);color:var(--ink);--k:light-dark(#2038a8,#a9c1ff);--q:light-dark(#8a2f12,#f7e463);--m:light-dark(#4a5788,#b7c2ea)}
 .zb{background:var(--browser);color:var(--navy);--k:#2038a8;--q:#8a2f12;--m:#4a5788}.zc{background:var(--conf);color:var(--ink);--k:light-dark(#2038a8,#a9c1ff);--q:light-dark(#8a2f12,#f7e463);--m:light-dark(#50597a,#b7c2ea)}
 </style>
-<div class="shell gut"><nav id="rail" aria-label="Sections"><a href="#verdict">Summary</a><a href="#choose" aria-current="true">Chooser</a><a href="#routing">Routing</a><a href="#url">URL state</a><a href="#loading">Data loading</a><a href="#mutations">Mutations</a><a href="#caching">Caching</a><a href="#streaming">Streaming</a><a href="#rsc">Server Components</a><a href="#state">Client state</a><a href="#live">Live feeds</a><a href="#auth">Auth</a><a href="#errors">Errors</a><a href="#build">Build and deploy</a><a href="#maturity">Maturity</a><a href="#matrix">Full table</a><a href="#before">Before you commit</a><a href="#docs">Docs and examples</a><a href="#sources">Sources</a></nav><main>
+<div class="shell gut"><div id="side"><nav id="rail" aria-label="Sections"><a href="#verdict">Summary</a><a href="#choose" aria-current="true">Chooser</a><a href="#routing">Routing</a><a href="#url">URL state</a><a href="#loading">Data loading</a><a href="#mutations">Mutations</a><a href="#caching">Caching</a><a href="#streaming">Streaming</a><a href="#rsc">Server Components</a><a href="#state">Client state</a><a href="#live">Live feeds</a><a href="#auth">Auth</a><a href="#errors">Errors</a><a href="#build">Build and deploy</a><a href="#maturity">Maturity</a><a href="#matrix">Full table</a><a href="#before">Before you commit</a><a href="#docs">Docs and examples</a><a href="#sources">Sources</a></nav><div class="th tr" role="group" aria-label="Colour theme"><button data-th="system">System</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div></div><main>
 <div id="jump"><label for="jsel">Go to</label><select id="jsel"><option value="verdict">Summary</option><option value="choose">Chooser</option><option value="routing">Routing</option><option value="url">URL state</option><option value="loading">Data loading</option><option value="mutations">Mutations</option><option value="caching">Caching</option><option value="streaming">Streaming</option><option value="rsc">Server Components</option><option value="state">Client state</option><option value="live">Live feeds</option><option value="auth">Auth</option><option value="errors">Errors</option><option value="build">Build and deploy</option><option value="maturity">Maturity</option><option value="matrix">Full table</option><option value="before">Before you commit</option><option value="docs">Docs and examples</option><option value="sources">Sources</option></select></div>
 <section class="sec" id="choose"><h2>Which one fits your app?</h2><p class="lead">Start from a preset, then switch needs on or off. The weights are my judgement from the documented features, not a benchmark, so read the reasons rather than the score.</p>
 <div class="cho"><div><p class="lab">Presets</p><div class="row" id="pre"><button data-pre="Trading blotter" class="" aria-pressed="true">Trading blotter</button><button data-pre="Public content site" class="" aria-pressed="false">Public content site</button><button data-pre="Existing Redux app" class="" aria-pressed="false">Existing Redux app</button><button data-pre="Internal admin tool" class="" aria-pressed="false">Internal admin tool</button></div><p class="lab">What the app needs</p><div class="row" id="needs"><button data-need="live" class="" aria-pressed="true">Live data in a dense grid</button><button data-need="url" class="" aria-pressed="true">Filters and views in the URL</button><button data-need="seo" class="" aria-pressed="false">Public pages and search traffic</button><button data-need="content" class="" aria-pressed="false">Mostly content, little interaction</button><button data-need="redux" class="" aria-pressed="false">Large existing Redux Toolkit codebase</button><button data-need="tq" class="" aria-pressed="true">Already using TanStack Query</button><button data-need="static" class="" aria-pressed="false">Must run from static hosting</button><button data-need="prod" class="" aria-pressed="true">Production release within months</button><button data-need="nojs" class="" aria-pressed="false">Forms must work without JavaScript</button><button data-need="vite" class="" aria-pressed="false">Standardised on Vite</button></div></div><div id="score" aria-live="polite"><div class="bar s"><b><span style="all:unset">TanStack Start</span><span style="all:unset">12 of 12</span></b><i style="--p:100%"></i><span>For: Interactive screens are the default; Validated, typed search params; Same ecosystem as the router; Stable release with committed APIs.</span></div><div class="bar n"><b><span style="all:unset">Next.js</span><span style="all:unset">6 of 12</span></b><i style="--p:50%"></i><span>For: Stable release with committed APIs.</span></div><div class="bar w"><b><span style="all:unset">Redux Waypoint</span><span style="all:unset">0 of 12</span></b><i style="--p:0%"></i><span>Against: production release within months.</span></div></div></div></section>
@@ -674,7 +677,7 @@ ul{margin:10px 0 0;padding-left:20px}li{margin-bottom:8px;max-width:66ch}
 
 <style>
 .lit{position:relative;z-index:20;border-radius:6px;outline:4px solid var(--n);outline-offset:8px;box-shadow:0 0 0 8px var(--bg),0 0 0 200vmax rgba(4,8,25,.74);background:var(--bg)}
-#rail.lit,#jump.lit{position:sticky;outline-offset:-1px;box-shadow:0 0 0 200vmax rgba(4,8,25,.74)}
+#rail.lit{position:relative}#jump.lit{position:sticky}#rail.lit,#jump.lit{outline-offset:-1px;box-shadow:0 0 0 200vmax rgba(4,8,25,.74)}
 #tip{position:fixed;z-index:30;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(480px,calc(100vw - 32px));background:#fff;color:var(--navy);border-radius:10px;padding:18px 20px;box-shadow:0 10px 40px #0009}
 #tip[hidden]{display:none}#tip h3{margin-bottom:6px}#tip h3:focus{outline:0}#tip p{font-size:15.5px;line-height:1.5}#tip .row{margin-top:14px}
 #tip button{background:#fff;border-color:#aab4d8;color:var(--navy)}#tip button:focus-visible{outline-color:#2740b8}#tip #tn{background:var(--navy);color:#fff;border-color:var(--navy)}#tip small{font-size:14px;margin-left:auto}
@@ -1476,5 +1479,15 @@ flow();choose();sync();where();
 if(location.hash){const t=$(location.hash.slice(1));if(t)t.scrollIntoView()}
 /* first visit: open the tour once, then remember it was shown. Skipped for links to a section, and where storage is blocked */
 else try{const key='rfg-tour-shown';if(!localStorage.getItem(key)){localStorage.setItem(key,'1');if(localStorage.getItem(key))tour(0)}}catch(e){}
+}
+</script><script>
+{
+/* colour theme: follows the system until the reader picks light or dark */
+const root=document.documentElement,key='rfg-theme',btns=document.querySelectorAll('[data-th]'),metas=document.querySelectorAll('meta[name=theme-color]'),own=[...metas].map(m=>m.content);
+const show=()=>{const t=root.dataset.theme||'system';btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));metas.forEach((m,i)=>m.content=t==='system'?own[i]:t==='dark'?own[1]:own[0])};
+const set=t=>{if(t==='light'||t==='dark')root.dataset.theme=t;else delete root.dataset.theme;show()};
+btns.forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.th;set(t);try{t==='system'?localStorage.removeItem(key):localStorage.setItem(key,t)}catch(e){}}));
+addEventListener('storage',e=>{if(e.key===key||e.key===null)set(e.newValue)});
+show();
 }
 </script></body></html>
